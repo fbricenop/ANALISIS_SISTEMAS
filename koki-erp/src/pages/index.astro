@@ -1,0 +1,68 @@
+---
+import '../styles/globals.css'
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KOKI-ERP/MES — Mueblería Koki</title>
+  </head>
+  <body class="min-h-screen bg-[#FBF9F5] text-[#292A27] antialiased">
+    <main class="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-5 py-12">
+      <header class="mb-10 text-center">
+        <span class="inline-block rounded-full bg-[#293A32] px-3 py-1 text-xs font-medium text-[#D9B68F]">
+          KOKI-ERP/MES · MVP v0.1
+        </span>
+        <h1 class="mt-3 text-3xl font-semibold tracking-tight text-[#293A32]">
+          Mueblería Koki
+        </h1>
+        <p class="mt-2 text-sm text-[#7A7A72]">
+          Sistema Web de Cotizaciones Paramétricas, Caja, Producción, Inventario y Despacho
+        </p>
+      </header>
+
+      <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="/cotizador" class="rounded-2xl border border-[#E7E3DA] bg-white p-5 shadow-sm transition hover:border-[#A37754]">
+          <p class="text-xs font-medium text-[#A37754]">RF-001 · RN-KOK-01</p>
+          <h2 class="mt-1 font-semibold text-[#293A32]">Cotizador Paramétrico</h2>
+          <p class="mt-1 text-xs text-[#7A7A72]">Cálculo con planchas, merma, herrajes, mano de obra y margen.</p>
+        </a>
+
+        <a href="/caja" class="rounded-2xl border border-[#E7E3DA] bg-white p-5 shadow-sm transition hover:border-[#4F8A5B]">
+          <p class="text-xs font-medium text-[#4F8A5B]">RF-002 · RN-KOK-02 / 04</p>
+          <h2 class="mt-1 font-semibold text-[#293A32]">Ventas y Caja (50%)</h2>
+          <p class="mt-1 text-xs text-[#7A7A72]">Anticipo obligatorio ≥ 50%, comprobante SUNAT y saldo.</p>
+        </a>
+
+        <a href="/taller" class="rounded-2xl border border-[#E7E3DA] bg-white p-5 shadow-sm transition hover:border-[#293A32]">
+          <p class="text-xs font-medium text-[#293A32]">RF-003 · RF-004</p>
+          <h2 class="mt-1 font-semibold text-[#293A32]">Taller y Despiece</h2>
+          <p class="mt-1 text-xs text-[#7A7A72]">Órdenes de trabajo, ficha de corte y tablero de estados.</p>
+        </a>
+
+        <a href="/despacho" class="rounded-2xl border border-[#E7E3DA] bg-white p-5 shadow-sm transition hover:border-[#A37754]">
+          <p class="text-xs font-medium text-[#A37754]">RF-005 · RN-KOK-05</p>
+          <h2 class="mt-1 font-semibold text-[#293A32]">Logística y Despacho</h2>
+          <p class="mt-1 text-xs text-[#7A7A72]">Hoja de ruta, volumen m³ y validación de liquidación final.</p>
+        </a>
+
+        <a href="/inventario" class="rounded-2xl border border-[#E7E3DA] bg-white p-5 shadow-sm transition hover:border-[#4F8A5B]">
+          <p class="text-xs font-medium text-[#4F8A5B]">RF-007 · RN-KOK-03</p>
+          <h2 class="mt-1 font-semibold text-[#293A32]">Almacén y Retazos</h2>
+          <p class="mt-1 text-xs text-[#7A7A72]">Alertas de stock mínimo y clasificación de retazos (&gt;0.50m).</p>
+        </a>
+
+        <a href="/rastreo" class="rounded-2xl border border-[#E7E3DA] bg-white p-5 shadow-sm transition hover:border-[#293A32]">
+          <p class="text-xs font-medium text-[#293A32]">RF-006 · Portal Público</p>
+          <h2 class="mt-1 font-semibold text-[#293A32]">Seguimiento Cliente</h2>
+          <p class="mt-1 text-xs text-[#7A7A72]">Consulta pública por código de seguimiento o DNI.</p>
+        </a>
+      </section>
+
+      <footer class="mt-10 text-center text-xs text-[#7A7A72]">
+        Basado en ESQUEMA_MAESTRO_KOKI.md · Mueblería Koki (Tacna, Perú)
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+
+@theme {
+  --font-sans: "Onest Variable", system-ui, -apple-system, sans-serif;
+  --color-koki-bg: #FBF9F5;
+  --color-koki-forest: #293A32;
+  --color-koki-wood: #A37754;
+  --color-koki-sand: #D9B68F;
+  --color-koki-sage: #4F8A5B;
+  --color-koki-border: #E7E3DA;
+  --color-koki-ink: #292A27;
+  --color-koki-muted: #7A7A72;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-koki-bg);
+  color: var(--color-koki-ink);
+}
