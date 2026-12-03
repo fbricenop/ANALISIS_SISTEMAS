@@ -1,0 +1,11 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro'
+import { InventarioApp } from '../../components/InventarioApp'
+---
+
+<AppLayout
+  title="Almacén, Stock Mínimo y Retazos"
+  subtitle="RF-007 · Control de insumos con alertas automáticas y clasificación de retazos reaprovechables según RN-KOK-03."
+>
+  <InventarioApp client:load />
+</AppLayout>

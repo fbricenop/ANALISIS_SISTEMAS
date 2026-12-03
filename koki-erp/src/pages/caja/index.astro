@@ -1,0 +1,11 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro'
+import { CajaApp } from '../../components/CajaApp'
+---
+
+<AppLayout
+  title="Ventas y Caja (Anticipo 50%)"
+  subtitle="RF-002 · Valida el anticipo mínimo del 50% (RN-KOK-02), emite comprobante electrónico mock SUNAT (RN-KOK-04) y habilita la Orden de Trabajo."
+>
+  <CajaApp client:load />
+</AppLayout>

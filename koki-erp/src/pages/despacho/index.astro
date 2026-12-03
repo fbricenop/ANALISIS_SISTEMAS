@@ -1,0 +1,11 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro'
+import { DespachoApp } from '../../components/DespachoApp'
+---
+
+<AppLayout
+  title="Logística y Despacho"
+  subtitle="RF-005 · Hoja de ruta con dirección, volumen m³ y validación de liquidación contra entrega (RN-KOK-05)."
+>
+  <DespachoApp client:load />
+</AppLayout>

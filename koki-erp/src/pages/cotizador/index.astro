@@ -1,0 +1,11 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro'
+import { CotizadorApp } from '../../components/CotizadorApp'
+---
+
+<AppLayout
+  title="Cotizador Paramétrico"
+  subtitle="RF-001 · Cálculo en tiempo real aplicando la fórmula oficial RN-KOK-01 (planchas, merma, herrajes, adicionales, mano de obra y margen)."
+>
+  <CotizadorApp client:load />
+</AppLayout>

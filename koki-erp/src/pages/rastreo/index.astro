@@ -1,0 +1,11 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro'
+import { RastreoApp } from '../../components/RastreoApp'
+---
+
+<AppLayout
+  title="Seguimiento Público de Pedido"
+  subtitle="RF-006 · Consulta en tiempo real por código de seguimiento o DNI/RUC para el cliente."
+>
+  <RastreoApp client:load />
+</AppLayout>
