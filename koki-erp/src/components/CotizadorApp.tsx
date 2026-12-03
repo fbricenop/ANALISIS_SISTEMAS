@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Calculator, CheckCircle2, ArrowRight } from 'lucide-react'
 import { calcularCotizacionParametrica } from '../domain/reglasNegocio'
+import { tienePermiso } from '../domain/permisos'
 import { cargarEstado, crearCotizacionLocal } from '../data/store'
 import type { Cotizacion } from '../domain/types'
+import { useUsuarioActivo } from './useUsuarioActivo'
+import { BannerRBAC } from './BannerRBAC'
 
 export function CotizadorApp() {
+  const usuario = useUsuarioActivo()
+  const puedeCotizar = tienePermiso(usuario.rol, 'COTIZAR')
   const [cotizaciones, setCotizaciones] = useState<Cotizacion[]>([])
   const [clienteNombre, setClienteNombre] = useState('')
   const [clienteDocumento, setClienteDocumento] = useState('')
@@ -58,6 +63,7 @@ export function CotizadorApp() {
 
   function handleGuardar(e: React.FormEvent) {
     e.preventDefault()
+    if (!puedeCotizar) return
     if (!clienteNombre.trim() || !clienteDocumento.trim()) {
       setMensaje('Ingresa el nombre y DNI/RUC del cliente.')
       return
@@ -87,7 +93,9 @@ export function CotizadorApp() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-5">
+    <div>
+      {!puedeCotizar && <BannerRBAC rol={usuario.rol} accion="COTIZAR" />}
+      <div className="grid gap-6 lg:grid-cols-5">
       <form
         onSubmit={handleGuardar}
         className="space-y-5 rounded-2xl border border-[#E7E3DA] bg-white p-5 shadow-sm lg:col-span-3"
@@ -264,9 +272,10 @@ export function CotizadorApp() {
 
         <button
           type="submit"
-          className="w-full rounded-xl bg-[#293A32] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1f2c26]"
+          disabled={!puedeCotizar}
+          className="w-full rounded-xl bg-[#293A32] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1f2c26] disabled:cursor-not-allowed disabled:opacity-45"
         >
-          Guardar cotización
+          {puedeCotizar ? 'Guardar cotización' : 'Sin permiso para guardar (RBAC)'}
         </button>
       </form>
 
@@ -352,6 +361,7 @@ export function CotizadorApp() {
           </div>
         </div>
       </div>
+    </div>
     </div>
   )
 }

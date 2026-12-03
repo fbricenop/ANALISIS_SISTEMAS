@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Hammer, Plus, Printer } from 'lucide-react'
+import { ArrowRight, Hammer, Plus, Printer, Trash2 } from 'lucide-react'
 import {
   actualizarEstadoPedido,
   agregarPiezaDespiece,
   cargarEstado,
+  eliminarPiezaDespiece,
 } from '../data/store'
+import { tienePermiso } from '../domain/permisos'
 import type { EstadoPedido, Pedido } from '../domain/types'
+import { useUsuarioActivo } from './useUsuarioActivo'
+import { BannerRBAC } from './BannerRBAC'
 
 const COLUMNAS_TALLER: { estado: EstadoPedido; titulo: string; siguiente?: EstadoPedido }[] = [
   { estado: 'ANTICIPO_PAGADO', titulo: 'Anticipo Pagado', siguiente: 'EN_DISENO_DESPIECE' },
@@ -16,6 +20,8 @@ const COLUMNAS_TALLER: { estado: EstadoPedido; titulo: string; siguiente?: Estad
 ]
 
 export function TallerApp() {
+  const usuario = useUsuarioActivo()
+  const puedeOperar = tienePermiso(usuario.rol, 'OPERAR_TALLER')
   const [pedidos, setPedidos] = useState<Pedido[]>([])
   const [pedidoActivoId, setPedidoActivoId] = useState<string | null>(null)
   const [piezaNombre, setPiezaNombre] = useState('')
@@ -37,13 +43,14 @@ export function TallerApp() {
   }, [])
 
   function avanzar(pedidoId: string, siguiente: EstadoPedido) {
+    if (!puedeOperar) return
     actualizarEstadoPedido(pedidoId, siguiente)
     refrescar()
   }
 
   function handleAgregarPieza(e: React.FormEvent) {
     e.preventDefault()
-    if (!pedidoActivoId || !piezaNombre.trim()) return
+    if (!puedeOperar || !pedidoActivoId || !piezaNombre.trim()) return
     agregarPiezaDespiece(pedidoActivoId, {
       nombre: piezaNombre.trim(),
       cantidad: Number(piezaCant),
@@ -55,10 +62,17 @@ export function TallerApp() {
     refrescar()
   }
 
+  function handleEliminarPieza(piezaId: string) {
+    if (!puedeOperar || !pedidoActivoId) return
+    eliminarPiezaDespiece(pedidoActivoId, piezaId)
+    refrescar()
+  }
+
   const pedidoActivo = pedidos.find((p) => p.id === pedidoActivoId)
 
   return (
     <div className="space-y-6">
+      {!puedeOperar && <BannerRBAC rol={usuario.rol} accion="OPERAR_TALLER" />}
       <section className="grid gap-3 md:grid-cols-5">
         {COLUMNAS_TALLER.map((col) => {
           const items = pedidos.filter((p) => p.estado === col.estado)
@@ -93,11 +107,12 @@ export function TallerApp() {
                     {col.siguiente && (
                       <button
                         type="button"
+                        disabled={!puedeOperar}
                         onClick={(e) => {
                           e.stopPropagation()
                           avanzar(p.id, col.siguiente!)
                         }}
-                        className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[#293A32] px-2 py-1 text-[11px] font-medium text-white hover:bg-[#1f2c26]"
+                        className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[#293A32] px-2 py-1 text-[11px] font-medium text-white hover:bg-[#1f2c26] disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         Avanzar <ArrowRight className="size-3" />
                       </button>
@@ -146,7 +161,8 @@ export function TallerApp() {
                   <th className="py-2 pr-3">Cant.</th>
                   <th className="py-2 pr-3">Largo (cm)</th>
                   <th className="py-2 pr-3">Ancho (cm)</th>
-                  <th className="py-2">Canteado</th>
+                  <th className="py-2 pr-3">Canteado</th>
+                  <th className="py-2 text-right">Acción</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E7E3DA]">
@@ -156,7 +172,18 @@ export function TallerApp() {
                     <td className="py-2 pr-3">{pz.cantidad}</td>
                     <td className="py-2 pr-3">{pz.largoCm}</td>
                     <td className="py-2 pr-3">{pz.anchoCm}</td>
-                    <td className="py-2 text-[#7A7A72]">{pz.canto}</td>
+                    <td className="py-2 pr-3 text-[#7A7A72]">{pz.canto}</td>
+                    <td className="py-2 text-right">
+                      <button
+                        type="button"
+                        disabled={!puedeOperar}
+                        onClick={() => handleEliminarPieza(pz.id)}
+                        className="rounded p-1 text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                        title="Eliminar pieza"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -200,7 +227,8 @@ export function TallerApp() {
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#A37754] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#8c6445]"
+              disabled={!puedeOperar}
+              className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#A37754] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#8c6445] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Plus className="size-3.5" /> Añadir
             </button>

@@ -7,8 +7,13 @@ import {
 } from '../data/store'
 import type { Pedido } from '../domain/types'
 import { ETIQUETA_ESTADO } from '../domain/reglasNegocio'
+import { tienePermiso } from '../domain/permisos'
+import { useUsuarioActivo } from './useUsuarioActivo'
+import { BannerRBAC } from './BannerRBAC'
 
 export function DespachoApp() {
+  const usuario = useUsuarioActivo()
+  const puedeDespachar = tienePermiso(usuario.rol, 'OPERAR_DESPACHO')
   const [pedidos, setPedidos] = useState<Pedido[]>([])
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [okMsg, setOkMsg] = useState<string | null>(null)
@@ -30,6 +35,7 @@ export function DespachoApp() {
     .reduce((acc, p) => acc + p.volumenM3, 0)
 
   function despachar(p: Pedido) {
+    if (!puedeDespachar) return
     setErrorMsg(null)
     setOkMsg(null)
     const res = actualizarEstadoPedido(p.id, 'EN_RUTA_ENTREGA', 'Cargado en unidad de reparto')
@@ -39,6 +45,7 @@ export function DespachoApp() {
   }
 
   function entregar(p: Pedido) {
+    if (!puedeDespachar) return
     setErrorMsg(null)
     setOkMsg(null)
     const res = actualizarEstadoPedido(p.id, 'ENTREGADO_LIQUIDADO', 'Conformidad firmada por cliente')
@@ -51,6 +58,7 @@ export function DespachoApp() {
   }
 
   function cobrarContraEntrega(p: Pedido) {
+    if (!puedeDespachar) return
     setErrorMsg(null)
     setOkMsg(null)
     const res = registrarPagoSaldo({
@@ -66,6 +74,7 @@ export function DespachoApp() {
 
   return (
     <div className="space-y-5">
+      {!puedeDespachar && <BannerRBAC rol={usuario.rol} accion="OPERAR_DESPACHO" />}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-[#E7E3DA] bg-white p-4 shadow-sm">
           <p className="text-xs text-[#7A7A72]">Pedidos listos / en ruta</p>
@@ -142,8 +151,9 @@ export function DespachoApp() {
                   {p.saldoPendiente > 0 && p.estado !== 'ENTREGADO_LIQUIDADO' && (
                     <button
                       type="button"
+                      disabled={!puedeDespachar}
                       onClick={() => cobrarContraEntrega(p)}
-                      className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 font-medium text-amber-800 hover:bg-amber-100"
+                      className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 font-medium text-amber-800 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       Cobrar saldo S/ {p.saldoPendiente.toFixed(2)}
                     </button>
@@ -151,8 +161,9 @@ export function DespachoApp() {
                   {p.estado === 'LISTO_DESPACHO' && (
                     <button
                       type="button"
+                      disabled={!puedeDespachar}
                       onClick={() => despachar(p)}
-                      className="rounded-lg bg-[#293A32] px-3 py-1.5 font-medium text-white hover:bg-[#1f2c26]"
+                      className="rounded-lg bg-[#293A32] px-3 py-1.5 font-medium text-white hover:bg-[#1f2c26] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       Salir a ruta
                     </button>
@@ -160,8 +171,9 @@ export function DespachoApp() {
                   {p.estado === 'EN_RUTA_ENTREGA' && (
                     <button
                       type="button"
+                      disabled={!puedeDespachar}
                       onClick={() => entregar(p)}
-                      className="rounded-lg bg-[#4F8A5B] px-3 py-1.5 font-medium text-white hover:bg-[#3f724a]"
+                      className="rounded-lg bg-[#4F8A5B] px-3 py-1.5 font-medium text-white hover:bg-[#3f724a] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       Confirmar entrega (RN-KOK-05)
                     </button>

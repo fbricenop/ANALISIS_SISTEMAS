@@ -1,35 +1,24 @@
-import { useEffect, useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { Lock, RotateCcw } from 'lucide-react'
 import { USUARIOS_DEMO } from '../data/seed'
-import {
-  cambiarUsuarioActivo,
-  obtenerUsuarioActivo,
-  reiniciarDatosDemo,
-} from '../data/store'
-import type { Usuario } from '../domain/types'
+import { cambiarUsuarioActivo, reiniciarDatosDemo } from '../data/store'
+import { tienePermiso, type AccionRBAC } from '../domain/permisos'
+import { useUsuarioActivo } from './useUsuarioActivo'
 
-const LINKS = [
+const LINKS: { href: string; label: string; accion?: AccionRBAC }[] = [
   { href: '/', label: 'Inicio' },
-  { href: '/cotizador', label: 'Cotizador' },
-  { href: '/caja', label: 'Caja 50%' },
-  { href: '/taller', label: 'Taller' },
-  { href: '/despacho', label: 'Despacho' },
-  { href: '/inventario', label: 'Almacén' },
+  { href: '/cotizador', label: 'Cotizador', accion: 'COTIZAR' },
+  { href: '/caja', label: 'Caja 50%', accion: 'COBRAR_CAJA' },
+  { href: '/taller', label: 'Taller', accion: 'OPERAR_TALLER' },
+  { href: '/despacho', label: 'Despacho', accion: 'OPERAR_DESPACHO' },
+  { href: '/inventario', label: 'Almacén', accion: 'GESTIONAR_INVENTARIO' },
   { href: '/rastreo', label: 'Rastreo' },
 ]
 
 export function Navbar({ currentPath }: { currentPath: string }) {
-  const [usuario, setUsuario] = useState<Usuario>(USUARIOS_DEMO[0])
-
-  useEffect(() => {
-    setUsuario(obtenerUsuarioActivo())
-    const sync = () => setUsuario(obtenerUsuarioActivo())
-    window.addEventListener('koki:user-updated', sync)
-    return () => window.removeEventListener('koki:user-updated', sync)
-  }, [])
+  const usuario = useUsuarioActivo()
 
   function handleRoleChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    setUsuario(cambiarUsuarioActivo(e.target.value))
+    cambiarUsuarioActivo(e.target.value)
   }
 
   function handleReset() {
@@ -51,7 +40,7 @@ export function Navbar({ currentPath }: { currentPath: string }) {
               KOKI-ERP
             </span>
             <span className="block text-[10px] text-[#7A7A72]">
-              localStorage · MVP
+              RBAC · localStorage
             </span>
           </div>
         </a>
@@ -62,17 +51,26 @@ export function Navbar({ currentPath }: { currentPath: string }) {
               item.href === '/'
                 ? currentPath === '/'
                 : currentPath.startsWith(item.href)
+            const permitido = !item.accion || tienePermiso(usuario.rol, item.accion)
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                title={
+                  permitido
+                    ? item.label
+                    : `${item.label} (solo lectura para ${usuario.rol})`
+                }
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                   active
                     ? 'bg-[#293A32] text-white'
-                    : 'text-[#292A27] hover:bg-[#F3EEE6]'
+                    : permitido
+                      ? 'text-[#292A27] hover:bg-[#F3EEE6]'
+                      : 'text-[#9A9A92] hover:bg-[#F3EEE6]'
                 }`}
               >
                 {item.label}
+                {!permitido && <Lock className="size-3 opacity-70" />}
               </a>
             )
           })}

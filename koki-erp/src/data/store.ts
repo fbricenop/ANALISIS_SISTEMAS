@@ -384,6 +384,21 @@ export function agregarPiezaDespiece(
   return pedido
 }
 
+/** RF-003: Eliminar pieza de la Ficha Técnica de Despiece */
+export function eliminarPiezaDespiece(
+  pedidoId: string,
+  piezaId: string
+): Pedido | null {
+  const state = cargarEstado()
+  const pedido = state.pedidos.find((p) => p.id === pedidoId)
+  if (!pedido || !pedido.ordenTrabajo) return null
+  pedido.ordenTrabajo.piezas = pedido.ordenTrabajo.piezas.filter(
+    (pz) => pz.id !== piezaId
+  )
+  guardarEstado(state)
+  return pedido
+}
+
 /** RF-007: Ajustar stock de un insumo */
 export function ajustarStockInsumo(insumoId: string, delta: number): MaterialInsumo[] {
   const state = cargarEstado()
@@ -398,10 +413,52 @@ export function ajustarStockInsumo(insumoId: string, delta: number): MaterialIns
 /** RF-007: Crear nuevo insumo */
 export function crearInsumoLocal(input: Omit<MaterialInsumo, 'id'>): MaterialInsumo {
   const state = cargarEstado()
-  const nuevo: MaterialInsumo = { ...input, id: `ins-${Date.now()}` }
-  state.insumos.push(nuevo)
+  const codigoLimpio = input.codigo.trim().toUpperCase() || `INS-${Date.now().toString().slice(-4)}`
+  const nuevo: MaterialInsumo = {
+    ...input,
+    id: `ins-${Date.now()}`,
+    codigo: codigoLimpio,
+    descripcion: input.descripcion.trim(),
+    unidad: input.unidad.trim().toUpperCase() || 'UNIDAD',
+    precioCosto: Math.max(0, Number(input.precioCosto) || 0),
+    stockActual: Math.max(0, Number(input.stockActual) || 0),
+    stockMinimo: Math.max(0, Number(input.stockMinimo) || 0),
+  }
+  state.insumos.unshift(nuevo)
   guardarEstado(state)
   return nuevo
+}
+
+/** RF-007: Actualizar un insumo existente */
+export function actualizarInsumoLocal(
+  insumoId: string,
+  patch: Partial<Omit<MaterialInsumo, 'id'>>
+): MaterialInsumo | null {
+  const state = cargarEstado()
+  const idx = state.insumos.findIndex((i) => i.id === insumoId)
+  if (idx < 0) return null
+  const actual = state.insumos[idx]
+  const actualizado: MaterialInsumo = {
+    ...actual,
+    ...patch,
+    codigo: (patch.codigo ?? actual.codigo).trim().toUpperCase(),
+    descripcion: (patch.descripcion ?? actual.descripcion).trim(),
+    unidad: (patch.unidad ?? actual.unidad).trim().toUpperCase(),
+    precioCosto: Math.max(0, Number(patch.precioCosto ?? actual.precioCosto) || 0),
+    stockActual: Math.max(0, Number(patch.stockActual ?? actual.stockActual) || 0),
+    stockMinimo: Math.max(0, Number(patch.stockMinimo ?? actual.stockMinimo) || 0),
+  }
+  state.insumos[idx] = actualizado
+  guardarEstado(state)
+  return actualizado
+}
+
+/** RF-007: Eliminar un insumo del catálogo */
+export function eliminarInsumoLocal(insumoId: string): MaterialInsumo[] {
+  const state = cargarEstado()
+  state.insumos = state.insumos.filter((i) => i.id !== insumoId)
+  guardarEstado(state)
+  return state.insumos
 }
 
 /** RF-007 + RN-KOK-03: Registrar retazo con clasificación automática */
@@ -424,4 +481,12 @@ export function registrarRetazoLocal(input: {
   state.retazos.unshift(nuevo)
   guardarEstado(state)
   return nuevo
+}
+
+/** RF-007: Eliminar retazo del registro */
+export function eliminarRetazoLocal(retazoId: string): Retazo[] {
+  const state = cargarEstado()
+  state.retazos = state.retazos.filter((r) => r.id !== retazoId)
+  guardarEstado(state)
+  return state.retazos
 }

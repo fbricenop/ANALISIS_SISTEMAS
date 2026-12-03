@@ -13,8 +13,13 @@ import type {
   TipoComprobante,
 } from '../domain/types'
 import { ETIQUETA_ESTADO } from '../domain/reglasNegocio'
+import { tienePermiso } from '../domain/permisos'
+import { useUsuarioActivo } from './useUsuarioActivo'
+import { BannerRBAC } from './BannerRBAC'
 
 export function CajaApp() {
+  const usuario = useUsuarioActivo()
+  const puedeCobrar = tienePermiso(usuario.rol, 'COBRAR_CAJA')
   const [cotizaciones, setCotizaciones] = useState<Cotizacion[]>([])
   const [pedidos, setPedidos] = useState<Pedido[]>([])
   const [melaminas, setMelaminas] = useState<MaterialInsumo[]>([])
@@ -61,6 +66,7 @@ export function CajaApp() {
 
   function handleCobrarAnticipo(e: React.FormEvent) {
     e.preventDefault()
+    if (!puedeCobrar) return
     setErrorMsg(null)
     setOkMsg(null)
     if (!cotSeleccionada) return
@@ -91,6 +97,7 @@ export function CajaApp() {
   }
 
   function handleLiquidarSaldo(pedido: Pedido) {
+    if (!puedeCobrar) return
     setErrorMsg(null)
     setOkMsg(null)
     const res = registrarPagoSaldo({
@@ -108,7 +115,9 @@ export function CajaApp() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div>
+      {!puedeCobrar && <BannerRBAC rol={usuario.rol} accion="COBRAR_CAJA" />}
+      <div className="grid gap-6 lg:grid-cols-2">
       <section className="rounded-2xl border border-[#E7E3DA] bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center justify-between border-b border-[#E7E3DA] pb-3">
           <div className="flex items-center gap-2">
@@ -274,9 +283,12 @@ export function CajaApp() {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#4F8A5B] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#3f724a]"
+              disabled={!puedeCobrar}
+              className="w-full rounded-xl bg-[#4F8A5B] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#3f724a] disabled:cursor-not-allowed disabled:opacity-45"
             >
-              Validar anticipo, emitir comprobante y generar OT
+              {puedeCobrar
+                ? 'Validar anticipo, emitir comprobante y generar OT'
+                : 'Sin permiso de Caja (RBAC)'}
             </button>
           </form>
         )}
@@ -331,8 +343,9 @@ export function CajaApp() {
                 {p.saldoPendiente > 0 && (
                   <button
                     type="button"
+                    disabled={!puedeCobrar}
                     onClick={() => handleLiquidarSaldo(p)}
-                    className="rounded-lg bg-[#293A32] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#1f2c26]"
+                    className="rounded-lg bg-[#293A32] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#1f2c26] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     Liquidar saldo (S/ {p.saldoPendiente.toFixed(2)})
                   </button>
@@ -342,6 +355,7 @@ export function CajaApp() {
           ))}
         </div>
       </section>
+    </div>
     </div>
   )
 }
