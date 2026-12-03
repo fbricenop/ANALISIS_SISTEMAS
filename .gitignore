@@ -1,2 +1,8 @@
 # Repositorio de referencia / molde (no versionar en ANALISIS_SISTEMAS)
 ESQUELETO_Ver_PIERO/
+
+# Dependencias y build del MVP koki-erp
+koki-erp/node_modules/
+koki-erp/dist/
+koki-erp/.astro/
+
