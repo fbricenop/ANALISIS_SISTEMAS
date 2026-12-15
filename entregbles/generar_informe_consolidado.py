@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import html
 import re
+import subprocess
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -364,6 +365,99 @@ def construir_docx_unificado(bloques: list[tuple[Path, bool]], destino: Path) ->
                     zout.writestr(item, zin.read(item.filename))
 
 
+def inline_md_a_html(texto: str) -> str:
+    t = html.escape(limpiar_latex_inline(texto))
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
+    return t.replace("&lt;br&gt;", "<br/>").replace("&lt;br/&gt;", "<br/>")
+
+
+def markdown_a_html(md_text: str) -> str:
+    out: list[str] = []
+    lines = md_text.splitlines()
+    i = 0
+    in_list = False
+    in_code = False
+    code_buf: list[str] = []
+
+    def close_list() -> None:
+        nonlocal in_list
+        if in_list:
+            out.append("</ul>")
+            in_list = False
+
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
+        if stripped.startswith("```"):
+            close_list()
+            if in_code:
+                out.append(f"<pre><code>{html.escape(chr(10).join(code_buf))}</code></pre>")
+                code_buf = []
+                in_code = False
+            else:
+                in_code = True
+            i += 1
+            continue
+
+        if in_code:
+            code_buf.append(line)
+            i += 1
+            continue
+
+        if not stripped:
+            close_list()
+            i += 1
+            continue
+
+        if stripped == "---":
+            close_list()
+            out.append("<hr/>")
+            i += 1
+            continue
+
+        if stripped.startswith("|") and i + 1 < len(lines) and "|" in lines[i + 1]:
+            close_list()
+            rows, next_i = parse_md_table(lines, i)
+            if rows:
+                thead = "".join(f"<th>{inline_md_a_html(c)}</th>" for c in rows[0])
+                tbody = "".join(
+                    "<tr>" + "".join(f"<td>{inline_md_a_html(c)}</td>" for c in r) + "</tr>"
+                    for r in rows[1:]
+                )
+                out.append(f"<table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table>")
+            i = next_i
+            continue
+
+        if stripped.startswith("### "):
+            close_list()
+            out.append(f"<h3>{inline_md_a_html(stripped[4:])}</h3>")
+        elif stripped.startswith("## "):
+            close_list()
+            out.append(f"<h2>{inline_md_a_html(stripped[3:])}</h2>")
+        elif stripped.startswith("# "):
+            close_list()
+            out.append(f"<h1>{inline_md_a_html(stripped[2:])}</h1>")
+        elif stripped.startswith("> "):
+            close_list()
+            out.append(f"<blockquote>{inline_md_a_html(stripped[2:])}</blockquote>")
+        elif re.match(r"^([-*]|\d+\.)\s+", stripped):
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            item_txt = re.sub(r"^([-*]|\d+\.)\s+", "", stripped)
+            out.append(f"<li>{inline_md_a_html(item_txt)}</li>")
+        else:
+            close_list()
+            out.append(f"<p>{inline_md_a_html(stripped)}</p>")
+        i += 1
+
+    close_list()
+    return "\n".join(out)
+
+
 def construir_md_y_html(
     bloques: list[tuple[Path, bool]], destino_md: Path, destino_html: Path
 ) -> None:
@@ -376,19 +470,33 @@ def construir_md_y_html(
     for ruta, salto in bloques:
         cls = ' class="salto"' if salto else ""
         secciones_html.append(
-            f"<section{cls}><pre>{html.escape(ruta.read_text(encoding='utf-8'))}</pre></section>"
+            f"<section{cls}>{markdown_a_html(ruta.read_text(encoding='utf-8'))}</section>"
         )
 
     doc_html = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Informe Final Unificado — KOKI-ERP/MES (Sin Duplicados)</title>
+  <title>Informe Final Unificado — KOKI-ERP/MES</title>
   <style>
-    body {{ font-family: Calibri, Segoe UI, sans-serif; max-width: 960px; margin: 24px auto; color: #222; line-height: 1.45; padding: 0 16px; }}
+    @page {{ size: A4; margin: 18mm 16mm 18mm 16mm; }}
+    body {{ font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #222; font-size: 10.5pt; line-height: 1.48; max-width: 820px; margin: 0 auto; }}
+    h1 {{ color: #1B2A24; font-size: 18pt; border-bottom: 2.5px solid #293A32; padding-bottom: 6px; margin-top: 8px; }}
+    h2 {{ color: #293A32; font-size: 13.5pt; border-left: 4px solid #A37754; padding-left: 10px; margin-top: 22px; page-break-after: avoid; }}
+    h3 {{ color: #A37754; font-size: 11.2pt; margin-top: 14px; page-break-after: avoid; }}
+    p {{ margin: 6px 0 9px; text-align: justify; }}
+    ul {{ margin: 6px 0 10px; padding-left: 20px; }}
+    li {{ margin-bottom: 4px; }}
+    hr {{ border: none; border-top: 1px solid #E7E3DA; margin: 16px 0; }}
+    blockquote {{ background: #FBF9F5; border-left: 3px solid #4F8A5B; padding: 8px 12px; margin: 10px 0; color: #444; }}
+    code {{ font-family: Consolas, monospace; font-size: 9pt; background: #F3EEE6; padding: 1px 4px; border-radius: 3px; color: #293A32; }}
+    pre {{ background: #FBF9F5; border: 1px solid #E7E3DA; padding: 10px; border-radius: 6px; font-size: 8.5pt; overflow-x: auto; }}
+    table {{ width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9pt; page-break-inside: auto; }}
+    tr {{ page-break-inside: avoid; }}
+    th {{ background: #293A32; color: #FFFFFF; text-align: left; padding: 6px 7px; font-weight: 600; border: 1px solid #293A32; }}
+    td {{ padding: 5px 7px; border: 1px solid #D8D3C8; vertical-align: top; }}
+    tbody tr:nth-child(even) {{ background: #FBF9F5; }}
     .salto {{ page-break-before: always; }}
-    pre {{ white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; background: #FBF9F5; border: 1px solid #E7E3DA; padding: 14px; border-radius: 8px; }}
-    @media print {{ body {{ margin: 0; }} }}
   </style>
 </head>
 <body>
@@ -397,6 +505,29 @@ def construir_md_y_html(
 </html>
 """
     destino_html.write_text(doc_html, encoding="utf-8")
+
+
+def exportar_pdf_desde_html(origen_html: Path, destino_pdf: Path) -> bool:
+    navegadores = [
+        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+        Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
+        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+        Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
+    ]
+    browser = next((b for b in navegadores if b.exists()), None)
+    if not browser:
+        return False
+
+    cmd = [
+        str(browser),
+        "--headless=new",
+        "--disable-gpu",
+        "--no-pdf-header-footer",
+        f"--print-to-pdf={destino_pdf.resolve()}",
+        origen_html.resolve().as_uri(),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    return res.returncode == 0 and destino_pdf.exists() and destino_pdf.stat().st_size > 1000
 
 
 def main() -> None:
@@ -421,12 +552,15 @@ def main() -> None:
     out_docx = SALIDA_DIR / "INFORME_FINAL_UNIFICADO_KOKI.docx"
     out_md = SALIDA_DIR / "INFORME_FINAL_UNIFICADO_KOKI.md"
     out_html = SALIDA_DIR / "INFORME_FINAL_UNIFICADO_KOKI.html"
+    out_pdf = SALIDA_DIR / "INFORME_FINAL_UNIFICADO_KOKI.pdf"
 
     construir_docx_unificado(bloques, out_docx)
     construir_md_y_html(bloques, out_md, out_html)
+    pdf_ok = exportar_pdf_desde_html(out_html, out_pdf)
 
     print("Informe Final Unificado (sin duplicados) generado correctamente:")
     print(f"  - Word (.docx):     {out_docx}")
+    print(f"  - PDF (.pdf):       {out_pdf if pdf_ok else 'NO GENERADO'}")
     print(f"  - Markdown (.md):   {out_md}")
     print(f"  - HTML (impresión): {out_html}")
 

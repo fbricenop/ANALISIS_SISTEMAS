@@ -6,3 +6,9 @@ koki-erp/node_modules/
 koki-erp/dist/
 koki-erp/.astro/
 
+# Temporales de Python y Office
+__pycache__/
+*.pyc
+~$*
+
+
