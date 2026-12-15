@@ -1,117 +1,115 @@
-# 09. GUION DE EXPOSICIÓN FINAL (4 PERSONAS — 16 MINUTOS)
-## Proyecto: KOKI-ERP/MES — Mueblería Koki (Tacna, Perú)
-
-**Criterios de Rúbrica cubiertos:** C1–C4 (coherencia, análisis, conclusiones, respuestas) y C14–C20 (dominio técnico, voz, seguridad, tiempo equilibrado, pensamiento crítico, diseño visual y calidad de sustentación).
-
----
-
-## 1. Distribución Equilibrada del Tiempo y Diapositivas
-
-| Expositor | Bloque Temático | Tiempo | Diapositivas / Recurso Visual | Criterios Clave |
-| :--- | :--- | :---: | :--- | :---: |
-| **Integrante 1** (PM) | Problema, Alcance, Ciclo de Vida RUP y EDT/WBS | `00:00 – 04:00` (4 min) | Diap. 1–4 (Ficha, Flujo RUP, Diagrama WBS) | C1, C5, C6, C7 |
-| **Integrante 2** (BA) | Puntos de Función (IFPUG), PERT, Riesgos y Backlog Refinement | `04:00 – 08:00` (4 min) | Diap. 5–8 (Tablas UFP/VAF, PERT, Matriz Riesgos, Sprints) | C2, C8, C9, C10, C11 |
-| **Integrante 3** (DEV-1) | **Demo en vivo del MVP (`koki-erp/`)**: Flujo Core, `RN-KOK`, CRUD y RBAC | `08:00 – 12:00` (4 min) | Navegador en `http://localhost:4321` (sin diapositivas) | C2, C5, C14, C19 |
-| **Integrante 4** (QA) | Gobernanza SCM (Git), Auditoría ISO/IEC 29110, Limitaciones y Conclusiones | `12:00 – 16:00` (4 min) | Diap. 9–12 (GitGraph, Tabla ISO 90%, Mejoras, Conclusiones) | C3, C12, C13, C18 |
-
-> **Regla de oro (Criterio 20):** No leer las diapositivas. Las láminas deben llevar solo **diagramas, tablas con cifras clave y palabras guía**; el guion de abajo sirve como estructura hablada natural.
+# 09. GUION MEJORADO DE EXPOSICIÓN FINAL (4 PERSONAS — 16 MINUTOS)
+## Proyecto: Sistema Web de Gestión para Mueblería Koki (`KOKI-ERP/MES`)
+**Base documental oficial:** `entregbles/SALIDA_INFORME/INFORME_FINAL_UNIFICADO_KOKI.pdf` (48 páginas) + `EXPOSICION_FINAL_KOKI.pptx` (14 diapositivas) + MVP `koki-erp/`.
 
 ---
 
-## 2. Guion Detallado por Integrante
+## 1. Hilo Conductor y Distribución Equilibrada (4 Personas × 4 Minutos)
 
-### INTEGRANTE 1 — Contexto, Ciclo de Vida RUP y EDT/WBS (`00:00 – 04:00`)
+El guion recorre **todo el proceso de ingeniería de principio a fin** —desde el diagnóstico manual en Mueblería Koki hasta la solución web ejecutable—, poniendo foco explícito en **cada entregable verificable de la rúbrica (C1–C20)** y en **la solución construida (`koki-erp/`)**.
 
-- **[00:00 – 01:00 | Diap. 1–2: Problema y Alcance]**
-  - *Apertura:* «Buenos días/tardes, señores miembros del jurado. Presentamos el expediente integral y el MVP de **KOKI-ERP/MES**, diseñado para **Mueblería Koki** en Tacna.»
-  - *Problema evidenciado (`E-01`):* «En el levantamiento inicial identificamos 8 necesidades críticas: registros manuales en cuadernos, demoras e inconsistencias al cotizar muebles a medida, fichas de corte ambiguas para el carpintero y llamadas constantes de clientes preguntando por su pedido.»
-  - *Límites claros:* «Delimitamos 8 Requisitos Funcionales bajo ISO 29148, 7 No Funcionales cuantificados bajo ISO 25010 y 5 Reglas de Negocio independientes (`RN-KOK-01` a `05`), dejando explícitamente fuera de alcance CNC automático y pasarelas internacionales.»
+| Expositor | Bloque del Proceso y Entregables que Sustenta | Tiempo | Diapositivas | Criterios Rúbrica |
+| :--- | :--- | :---: | :---: | :---: |
+| **Integrante 1** (PM / Líder) | **1. Origen y Gobierno:** Problema en Mueblería Koki, Acuerdos del Equipo, Ciclo de Vida Híbrido (**RUP + Scrum**), Elicitación (`ST`, `N`, `RU`, `RN`), SRS (**ISO 29148 / ISO 25010**) y Modelado (**DFD + UML 2.5.1**). | `00:00 – 04:00` (4 min) | Diap. 1–5 | C1, C5, C6, C14 |
+| **Integrante 2** (BA / Planificación) | **2. Planificación Cuantitativa y Riesgos:** Backlog INVEST, **BDD Gherkin**, **Backlog Refinement** (DoR/DoD), **WBS 100%**, **IFPUG (`84 UFP`)**, **PERT / Monte Carlo (`P50 = 672 h`, `P80 = 810 h` / `S/ 32,400`)** y **Riesgos ISO 16085 (`12 riesgos` + Matriz de Conciliación)**. | `04:00 – 08:00` (4 min) | Diap. 6–9 | C2, C7, C8, C9, C10, C11 |
+| **Integrante 3** (DEV-1 / Solución) | **3. La Solución Implementada y Demo en Vivo (`koki-erp/`):** Arquitectura del MVP (Astro + React + TS + `localStorage`) y recorrido en vivo resolviendo cada dolor del taller: **Cotizador → Caja 50% → Taller/Despiece → Despacho → Almacén CRUD/Retazos → RBAC real → Rastreo Cliente**. | `08:00 – 12:00` (4 min) | Diap. 10–11 + Navegador en vivo | C2, C5, C14, C19 |
+| **Integrante 4** (QA / Auditor) | **4. Calidad, Gobernanza y Cierre:** **RTM de 18 eslabones**, **Bitácora SQA (`OBS-01`..`08`)**, **Gobernanza SCM** (commits reales `LB-01`..`LB-04`), **Auditoría ISO/IEC 29110 (`90%`)** con autocrítica y plan de mejora (`MC-01`..`03`), y **Conclusiones**. | `12:00 – 16:00` (4 min) | Diap. 12–14 | C3, C12, C13, C18, C20 |
 
-- **[01:00 – 02:30 | Diap. 3: Ciclo de Vida RUP (C6)]**
-  - *Justificación:* «Elegimos un **ciclo de vida iterativo e incremental RUP** combinado con Sprints cortos de Scrum —y no Cascada pura— por tres razones: el proceso cruza 5 áreas operativas, existen reglas de negocio estrictas que exigen estabilizar la arquitectura antes de programar, y necesitábamos mitigar riesgos temprano.»
-  - *Fases e hitos:* «Estructuramos las 4 fases: **Incepción** (14% del esfuerzo, hito LCO con SRS aprobado), **Elaboración** (20%, hito LCA con UML/DFD, RTM y estimaciones), **Construcción** (55%, hito IOC con el MVP compilado) y **Transición** (11%, hito PR con auditoría ISO 29110 y cierre).»
-
-- **[02:30 – 04:00 | Diap. 4: EDT / WBS (C7)]**
-  - *Desglose:* «Nuestra EDT descompone el proyecto en **12 paquetes de trabajo verificables (`PT-01` a `PT-12`)**, cada uno con entregable concreto, criterio de aceptación, hito y un único responsable entre los 4 integrantes.»
-  - *Pase a Integrante 2:* «Sobre estos 12 paquetes aplicamos nuestras estimaciones cuantitativas. Le doy el pase a [Nombre Integrante 2].»
+> **Recomendación de oro (C15, C17, C20):** No leer las diapositivas. Cada expositor mira al jurado, usa las tablas/diagramas solo como apoyo visual y cierra dando un pase limpio al siguiente compañero.
 
 ---
 
-### INTEGRANTE 2 — Estimaciones (IFPUG + PERT), Riesgos y Backlog (`04:00 – 08:00`)
+## 2. Guion Hablado Detallado por Integrante
 
-- **[04:00 – 05:15 | Diap. 5: Puntos de Función IFPUG (C8)]**
-  - *Conteo:* «Para estimar el tamaño funcional del subconjunto priorizado (`RF-001` a `RF-008`), aplicamos **Puntos de Función IFPUG**. Identificamos 6 archivos lógicos internos (`ILF = 42`), 1 interfaz externa con SUNAT/OSE (`EIF = 5`), 9 entradas (`EI = 31`), 6 salidas con lógica derivada (`EO = 29`) y 4 consultas (`EQ = 12`), sumando **119 Puntos de Función Sin Ajustar (UFP)**.»
-  - *Ajuste:* «Evaluando las 14 características generales del sistema obtuvimos un `TDI = 42`, dando un factor `VAF = 1.07` y **127.33 Puntos de Función Ajustados (AFP)**. Con una productividad de `1.45 h/PF` para nuestro stack web moderno, el esfuerzo estimado es de **184.63 horas-persona**.»
+### INTEGRANTE 1 — Diagnóstico, Ciclo de Vida, Requisitos y Modelado (`00:00 – 04:00`)
 
-- **[05:15 – 06:20 | Diap. 6: Estimación de Tres Puntos PERT (C9)]**
-  - *Resultados:* «En paralelo, estimamos cada uno de los 12 paquetes de la EDT mediante **PERT (Optimista, Más Probable y Pesimista)**. Obtuvimos un tiempo esperado total de **187.00 horas**, con una desviación estándar global de **6.26 horas** —lo que da un intervalo de confianza al 95% entre `174.48` y `199.52 horas`.»
-  - *Triangulación:* «Noten que IFPUG (`184.63 h`) y PERT (`187.00 h`) convergen con una diferencia de solo **1.27%**, validando la consistencia de nuestra planificación.»
+- **[00:00 – 00:50 | Diap. 1–2: Problema Real y Acuerdos del Equipo (C1, C5)]**
+  - «Buenos días/tardes, señores miembros del jurado. Presentamos el proceso completo de ingeniería y la solución web para **Mueblería Koki**, empresa de muebles de melamina a medida en Tacna.»
+  - «¿De dónde partimos? En nuestras entrevistas y observación directa en tienda y taller (`E-01`) detectamos cuatro cuellos de botella críticos: apuntes en cuadernos de papel que se pierden, demoras e inconsistencias al cotizar, bosquejos ambiguos que generan errores de corte en carpintería y llamadas constantes de clientes preguntando por su mueble.»
+  - «Para abordarlo, nuestro equipo de 4 integrantes formalizó acuerdos de trabajo, convenciones técnicas y roles claros: gestión/SCM, análisis de negocio, desarrollo core y QA/auditoría.»
 
-- **[06:20 – 07:15 | Diap. 7: Riesgos y Ajuste Pesimista (C10)]**
-  - *Integración:* «Cuantificamos 6 riesgos críticos mediante valor esperado ($EMV = p \times I$), obteniendo una **reserva de contingencia de 26.50 horas**. Sumada a la línea base PERT, fija nuestro plan aprobado en **213.50 horas (~4.5 semanas)**, cubierto por un cronograma de 5 semanas (240 h de capacidad del equipo).»
-  - *Decisión clave:* «El mayor riesgo (`R-02`, caída de BD externa o SUNAT en demo) fue mitigado desacoplando el MVP con `localStorage` y comprobante mock SUNAT.»
+- **[00:50 – 01:55 | Diap. 3: Ciclo de Vida Híbrido RUP + Scrum (C6)]**
+  - «Definimos un **ciclo de vida híbrido RUP + Scrum** en 4 semanas (28 días, 4 Sprints de 1 semana). ¿Por qué esta combinación y no Cascada pura? Porque **RUP** nos da el gobierno formal de arquitectura, requisitos SRS, diagramas UML y líneas base a lo largo de sus 4 fases (*Inicio, Elaboración, Construcción y Transición*), mientras **Scrum** nos permite entregar incrementos inspeccionables cada semana y mitigar riesgos temprano.»
 
-- **[07:15 – 08:00 | Diap. 8: Backlog Refinement y Cronograma (C11)]**
-  - *Seguimiento:* «Ordenamos el trabajo en 8 historias *Must/Should* y ejecutamos **2 sesiones formales de Backlog Refinement**: en la primera descompusimos Caja (`HU-02`) separando el OSE real a v2; en la segunda elevamos el **RBAC real (`HU-07`)** y el **CRUD completo de almacén (`HU-06`)** a prioridad *Must*.»
-  - *Pase a Integrante 3:* «Ahora [Nombre Integrante 3] demostrará estas reglas funcionando en vivo en nuestro MVP.»
+- **[01:55 – 03:00 | Diap. 4: Elicitación, SRS ISO 29148 y Calidad ISO 25010]**
+  - «En la fase de análisis transformamos la realidad del negocio en entregables formales: identificamos **7 stakeholders (`ST-001` a `ST-007`)**, **7 necesidades crudas (`N-001` a `N-007`)**, **7 requisitos de usuario (`RU-01` a `RU-07`)** y **8 reglas de negocio independientes (`RN-01` a `RN-08`)** —como la obligatoriedad de imagen referencial, el semáforo dinámico de inventario y el flujo lineal de taller.»
+  - «Con ello especificamos **7 Requisitos Funcionales** bajo la sintaxis normativa **ISO/IEC/IEEE 29148** y **4 Requisitos No Funcionales** medibles bajo **ISO/IEC 25010:2023**, exigiendo tiempos de respuesta $\le 1.5\text{ s}$ ante 300 usuarios concurrentes y control de acceso por roles.»
 
----
-
-### INTEGRANTE 3 — Demo en Vivo del MVP `koki-erp/` (`08:00 – 12:00`)
-
-*(Preparación previa: tener `http://localhost:4321` abierto en Chrome y haber presionado "Demo" antes de empezar para partir con datos limpios.)*
-
-- **[08:00 – 09:00 | Inicio + `/cotizador` (`RF-001`, `RN-KOK-01`)]**
-  - Mostrar los 4 KPIs del Dashboard (`RF-008`) y entrar a **`/cotizador`**.
-  - Cambiar planchas/merma/margen y mostrar el cálculo instantáneo de `RN-KOK-01` + el anticipo mínimo del 50%. Guardar una cotización rápida (ej. *Cliente: Ana Torres, DNI: 71234567*).
-
-- **[09:00 – 10:00 | `/caja` (`RF-002`, `RN-KOK-02`, `RN-KOK-04`)]**
-  - Seleccionar la cotización recién creada.
-  - **Prueba negativa en vivo (impresiona al jurado):** poner un anticipo menor al 50% (ej. `S/ 100`) y presionar el botón → **el sistema bloquea la operación citando `RN-KOK-02`**.
-  - Corregir al 50%, elegir Boleta/Yape y crear el pedido → mostrar que genera `PED-...`, `OT-...`, comprobante mock y código de rastreo `KOKI-XXXX`.
-
-- **[10:00 – 11:00 | `/taller` (`RF-003`/`004`) + `/despacho` (`RF-005`, `RN-KOK-05`)]**
-  - En **`/taller`**, avanzar el pedido en el Kanban hasta `Listo para Despacho` y mostrar la **Ficha Técnica de Despiece** editable e imprimible.
-  - En **`/despacho`**, marcar *Salir a ruta* e intentar *Confirmar entrega* con saldo pendiente → **el sistema bloquea citando `RN-KOK-05`**. Luego pulsar *Cobrar saldo* y confirmar la entrega exitosamente.
-
-- **[11:00 – 12:00 | `/inventario` (CRUD + `RN-KOK-03`) + RBAC (`RNF-004`) + `/rastreo` (`RF-006`)]**
-  - En **`/inventario`**, mostrar alertas de stock mínimo, crear/editar un insumo rápido y registrar un retazo (`0.80 × 0.60 m` → `RETAZO_REAPROVECHABLE`).
-  - **Demostración de RBAC (`RNF-004`):** cambiar el selector superior de `Admin` a `Transportista` → mostrar los **candados en el Navbar** y el banner de modo solo lectura en `/inventario`.
-  - Cerrar en **`/rastreo`** consultando `KOKI-2026` (vista pública sin datos financieros).
-  - *Pase a Integrante 4:* «Con el MVP validado, [Nombre Integrante 4] presentará nuestra gobernanza de configuración, auditoría ISO 29110 y conclusiones.»
+- **[03:00 – 04:00 | Diap. 5: Modelado Multiparadigma DFD + UML 2.5.1]**
+  - «Antes de escribir una sola línea de código, validamos el diseño desde dos perspectivas complementarias: el **modelado estructurado DFD** (Contexto `0.0`, Nivel `0` con 6 procesos y 5 almacenes, y Nivel `1` del proceso crítico de conversión a pedido cumpliendo la *Regla de Balanceo*) y el **modelado orientado a objetos OMG UML 2.5.1** (Diagramas de Clases, Despliegue, Paquetes, y Casos de Uso, Actividades y Secuencia para cada uno de los 7 RF, todos incluidos en las 48 páginas de nuestro informe).»
+  - *Pase:* «Con el diseño estabilizado, pasamos a la planificación cuantitativa, estimaciones y gestión de riesgos con [Nombre Integrante 2].»
 
 ---
 
-### INTEGRANTE 4 — Gobernanza SCM, Auditoría ISO/IEC 29110 y Conclusiones (`12:00 – 16:00`)
+### INTEGRANTE 2 — Agile/BDD, WBS, IFPUG, PERT/Monte Carlo y Riesgos (`04:00 – 08:00`)
 
-- **[12:00 – 13:15 | Diap. 9: Gobernanza de Configuración SCM (C12)]**
-  - «Todo el proyecto está versionado en `fbricenop/ANALISIS_SISTEMAS`. Definimos los elementos de configuración controlados (`ESQUEMAS/`, `DIAGRAMAS_DE_CLASE/`, `koki-erp/src/`, `entregbles/`) y aislamos referencias externas y `node_modules` mediante `.gitignore`.»
-  - «Establecimos **4 Líneas Base trazables a commits reales**: `LB-01` Requisitos (`efe0736`), `LB-02` Diagramas UML (`2cae5a9`), `LB-03` MVP con RBAC y CRUD (`4ca9cd4`) y `LB-04` Expediente Final (`v1.0.0`), junto con política de ramas `feat/*` y *Conventional Commits*.»
+- **[04:00 – 05:00 | Diap. 6: Agile INVEST, BDD Gherkin y Backlog Refinement (C11)]**
+  - «Para llevar los requisitos a construcción, formulamos un **Product Backlog de 7 Historias de Usuario (`HU-01` a `HU-07`)** evaluadas con criterios **INVEST** (34 Story Points) y especificaciones ejecutables en **BDD Gherkin** (*Given-When-Then* y *Scenario Outline* para bloquear conversiones inválidas).»
+  - «Además, evidenciamos **2 sesiones formales de Backlog Refinement** con puertas **DoR y DoD**: en el primer refinement separamos la integración real con SUNAT a v2 y adoptamos persistencia local para eliminar fallos de red en demo; en el segundo elevamos el **control de acceso RBAC real** y el **CRUD completo de inventario** a prioridad *Must*.»
 
-- **[13:15 – 14:45 | Diap. 10–11: Auditoría ISO/IEC 29110 y Pensamiento Crítico (C13, C18)]**
-  - «Auditamos nuestro propio proceso frente al **Perfil Básico de ISO/IEC 29110**, ideal para equipos pequeños de 4 personas. Obtuvimos **87.5% en Gestión de Proyectos (`PM`: 7/8)** y **91.7% en Implementación de Software (`SI`: 11/12)**, logrando un **90.0% global**.»
-  - *Autocrítica con evidencia (Criterio 18):* «Con honestidad técnica, detectamos dos brechas reales: en `PM.3`, algunos commits iniciales se hicieron directo en `main` con mensajes informales (`funciona!`, `huh`); y en `SI.5`, aún debemos automatizar las pruebas unitarias para alcanzar el 70% de cobertura del `RNF-007`. Ambas tienen acciones correctivas concretas en nuestro plan de mejora (`MC-01` a `MC-03`).»
+- **[05:00 – 06:00 | Diap. 7: Línea Base WBS 100% y Puntos de Función IFPUG (C7, C8)]**
+  - «Descompusimos el alcance al 100% en nuestra **EDT/WBS** en 7 módulos (`1.1` a `1.7`) con paquetes de trabajo verificables, responsables e hitos.»
+  - «Sobre ese alcance aplicamos **Puntos de Función IFPUG**: contabilizamos **6 Entradas Externas (`EI`)**, **2 Salidas Externas (`EO`)**, **2 Consultas (`EQ`)**, **5 Archivos Lógicos Internos (`ILF`)** y **1 Interfaz Externa (`EIF`)**, obteniendo un tamaño funcional total de **84 UFP**.»
 
-- **[14:45 – 16:00 | Diap. 12: Conclusiones (C3)]**
-  - «En conclusión:
-    1. **Alineación a objetivos:** logramos trazabilidad completa desde la entrevista en Mueblería Koki hasta un MVP ejecutable que hace cumplir las 5 reglas de negocio críticas (`RN-KOK-01`..`05`).
-    2. **Rigor de planificación:** la convergencia entre IFPUG (`184.63 h`) y PERT (`187.00 h`), integrada con nuestra reserva de riesgos (`+26.50 h`), demuestra control cuantitativo real del proyecto.
-    3. **Escalabilidad:** aunque el MVP usa `localStorage` para garantizar resiliencia en validación, la separación de capas permite migrar `store.ts` a PostgreSQL y OSE SUNAT sin reescribir la lógica de negocio ni las interfaces.»
-  - *Cierre:* «Muchas gracias por su atención. Quedamos atentos a sus preguntas.»
+- **[06:00 – 07:00 | Diap. 8: Estimación PERT, Simulación Monte Carlo y Presupuesto (C9)]**
+  - «Aplicando una productividad de `8 horas-persona/UFP`, obtuvimos un esfuerzo base nominal **P50 de 672 horas-persona (`S/ 26,880`)**. Para incorporar incertidumbre, formulamos la estimación de tres puntos **PERT**: Optimista `571 h`, Más Probable `672 h` y Pesimista `907 h`, con media PERT de **`694.3 horas`**.»
+  - «Mediante simulación **Monte Carlo**, fijamos nuestro compromiso seguro al percentil **P80 en 810 horas-persona**, equivalente a un presupuesto defendible de **`S/ 32,400.00`** a tarifa de `S/ 40/hora`.»
+
+- **[07:00 – 08:00 | Diap. 9: Gestión de Riesgos ISO 16085 y Matriz de Conciliación (C10)]**
+  - «Bajo **ISO/IEC/IEEE 16085:2021**, registramos **12 riesgos** (4 técnicos, 4 de gestión y 4 externos) en una matriz `5×5`, declarando un umbral obligatorio de tratamiento para toda exposición **$ER \ge 12$** (como fallos en carga de imágenes móvil `RT-01`, *scope creep* por SUNAT `RG-03` e internet inestable en taller `RE-01`).»
+  - «Crucialmente, aplicamos la **Matriz de Conciliación para evitar doble contabilización**: `672 h` de esfuerzo base P50 + `54 h` de mitigaciones proactivas + `84 h` de reserva probabilística P80 = exactamente **`810 horas`**.»
+  - *Pase:* «Ahora [Nombre Integrante 3] presentará **la solución materializada en software** y la demostrará en vivo.»
 
 ---
 
-## 3. Banco de Preguntas Probables del Jurado (Criterios 4, 16 y 18)
+### INTEGRANTE 3 — La Solución Implementada y Demo en Vivo (`08:00 – 12:00`)
 
-1. **¿Por qué usaron `localStorage` en el MVP si su diagrama de despliegue especifica PostgreSQL 16?**  
-   *Respuesta:* Fue una decisión deliberada de mitigación del riesgo `R-02` (caída de red/credenciales en demo). Como la lógica de negocio (`reglasNegocio.ts`, `permisos.ts`) está desacoplada de la capa de persistencia (`store.ts`), migrar a PostgreSQL/API REST en v2 solo requiere sustituir `store.ts` sin tocar las reglas ni la UI.
-2. **¿Cómo justifican su tasa de productividad de `1.45 h/PF` en Puntos de Función?**  
-   *Respuesta:* Considera que el MVP usa un stack moderno de alta productividad (Astro + React + Tailwind + TypeScript) sin costo de infraestructura/DevOps en esta fase y reutilizando componentes; además, se trianguló contra la estimación PERT independiente (`187 h`), dando una diferencia de solo `1.27%`.
-3. **¿Qué pasa si ocurren simultáneamente sus riesgos más graves?**  
-   *Respuesta:* En nuestro escenario pesimista ajustado (`05_PLANIFICACION_Y_RIESGOS.md`), si se materializan los 3 mayores riesgos (`R-02`, `R-01`, `R-06` = `+40 h`), el esfuerzo sube a `227 h`, aún absorbible dentro de las 5 semanas (`240 h` de capacidad del equipo) gracias al buffer planificado.
-4. **¿Por qué no incluyeron integración real con SUNAT en el MVP?**  
-   *Respuesta:* Porque emitir comprobantes reales exige certificado digital tributario y credenciales SOL/OSE de la empresa; en el MVP implementamos la validación estricta de `RN-KOK-04` (DNI 8 / RUC 11 según Boleta/Factura) y el contrato de respuesta CDR simulado listo para conectar un OSE en producción.
-5. **¿Qué diferencia hay entre un Requisito Funcional y una Regla de Negocio en su sistema?**  
-   *Respuesta:* El `RF` define *qué hace el software* (ej. `RF-002` registrar anticipo), mientras que la `RN` es la *política organizacional* que restringe esa acción (`RN-KOK-02`: no iniciar fabricación si el anticipo es menor al 50%). Por eso las implementamos en un módulo puro independiente (`reglasNegocio.ts`).
-6. **En su auditoría ISO 29110 sacaron 90%, ¿por qué no 100%?**  
-   *Respuesta:* Porque auditamos evidencias reales del repositorio, no ideales en papel. Identificamos 2 brechas reales (`PM.3` por commits iniciales directos a `main` y `SI.5` por falta de tests unitarios automatizados) y definimos el plan correctivo `MC-01`..`MC-03` para cerrarlas.
+- **[08:00 – 08:45 | Diap. 10: Arquitectura de la Solución (`koki-erp/`)]**
+  - «Todo este proceso de análisis y planificación se materializa en nuestra solución: el MVP web **`koki-erp/`**, desarrollado con **Astro 7, React 19, Tailwind CSS v4 y TypeScript estricto**.»
+  - «Siguiendo nuestra arquitectura en 3 capas, separamos el **motor puro de reglas de negocio (`reglasNegocio.ts`)** y la **matriz RBAC (`permisos.ts`)** de la capa de persistencia (`store.ts`). Para la fase MVP usamos `localStorage` con datos semilla realistas —mitigando el riesgo de conectividad en taller y en esta exposición— y dejando la arquitectura lista para migrar a PostgreSQL sin tocar la lógica ni las vistas.»
+
+- **[08:45 – 12:00 | Diap. 11 + Demo en Vivo en `http://localhost:4321`]**
+  *(Antes de exponer, pulsar el botón `Demo` en la barra superior para partir con datos limpios.)*
+  1. **Dashboard KPIs (`/`):** «Al ingresar, el dueño ve en tiempo real ingresos cobrados, cuentas por cobrar, pedidos en proceso y alertas de stock crítico —eliminando el cuaderno físico.»
+  2. **Cotizador Paramétrico (`/cotizador`):** «El vendedor ingresa dimensiones, planchas, `% merma`, herrajes, mano de obra y `% margen`; el sistema calcula en tiempo real el precio de venta y el anticipo mínimo del 50%.» *(Guardar 1 cotización rápida).*
+  3. **Ventas y Caja (`/caja`):** «Aquí demostramos la regla de negocio en vivo: si intento cobrar un anticipo menor al 50% (`S/ 100`), **el sistema lo bloquea** indicando la regla de negocio. Al ingresar el 50% y un DNI válido, emite el comprobante mock, descuenta planchas del almacén y genera automáticamente el pedido, la Orden de Trabajo y el código público de rastreo.»
+  4. **Taller y Despiece (`/taller`) + Despacho (`/despacho`):** «El carpintero avanza el pedido en el tablero de estados y gestiona la **Ficha Técnica de Despiece** editable e imprimible. Al llegar a **Despacho**, si el transportista intenta marcar *Entregado* con saldo pendiente, el sistema lo bloquea hasta liquidar el saldo contra entrega.»
+  5. **Almacén CRUD + Retazos (`/inventario`) + RBAC + Rastreo (`/rastreo`):** «En Almacén contamos con **CRUD completo** (crear, editar, eliminar, buscar y filtrar insumos), alertas de stock crítico y clasificación automática de retazos (`> 0.50×0.50m`). Si cambio el perfil superior de `Admin` a `Transportista`, ven cómo aparecen los **candados de seguridad RBAC** y los botones se bloquean en modo solo lectura. Finalmente, en **`/rastreo`**, el cliente consulta `KOKI-2026` y ve su avance sin exponer montos internos.»
+  - *Pase:* «Con la solución validada en vivo, [Nombre Integrante 4] cerrará con nuestra trazabilidad SQA, gobernanza SCM, auditoría ISO 29110 y conclusiones.»
+
+---
+
+### INTEGRANTE 4 — SQA, Gobernanza SCM, Auditoría ISO 29110 y Conclusiones (`12:00 – 16:00`)
+
+- **[12:00 – 13:00 | Diap. 12: Trazabilidad RTM 18 Eslabones y Bitácora SQA]**
+  - «Para garantizar que nada de lo analizado se perdió al llegar al software, construimos la **Matriz Maestra de Trazabilidad de 18 eslabones**, conectando cada necesidad cruda (`N-001`..`007`) hasta el código, caso de prueba y acta de aceptación con **100% de cobertura**.»
+  - «Durante nuestra inspección estática SQA levantamos **8 hallazgos reales (`OBS-01` a `OBS-08`)** —como eliminar *Gold Plating* de WhatsApp no solicitado, corregir tipos de datos `String` a `Decimal` y eliminar el doble conteo en riesgos—, cerrando los 8 al 100% para obtener el dictamen **Quality Gate Sign-Off Aprobado**.»
+
+- **[13:00 – 14:00 | Diap. 13: Gobernanza de Configuración SCM (C12)]**
+  - «Todo el proyecto está controlado en GitHub (`fbricenop/ANALISIS_SISTEMAS`) con `.gitignore` para aislar `node_modules` y repositorios de referencia. Establecimos política de ramas (`feat/*`, `fix/*`, `docs/*`), *Conventional Commits*, SemVer y **4 Líneas Base trazables a commits reales**: `LB-01` Requisitos (`efe0736`), `LB-02` Diagramas UML (`2cae5a9`), `LB-03` MVP con RBAC y CRUD (`4ca9cd4`) y `LB-04` Informe Final Consolidado (`7c9fd4b`).»
+
+- **[14:00 – 15:00 | Diap. 13: Auditoría ISO/IEC 29110 y Pensamiento Crítico (C13, C18)]**
+  - «Auditamos nuestro proceso de 4 personas frente al **Perfil Básico ISO/IEC 29110**, obteniendo **87.5% en Gestión de Proyectos (`PM`: 7/8)** y **91.7% en Implementación (`SI`: 11/12)**, para un **90.0% global**.»
+  - «Con autocrítica basada en evidencia real del repositorio, reconocemos dos brechas concretas: en `PM.3`, algunos commits tempranos se hicieron directo a `main` con mensajes informales; y en `SI.5`, aún debemos automatizar las pruebas unitarias para garantizar $\ge 70\%$ de cobertura. Ambas están cubiertas en nuestro plan de mejora continua (`MC-01` a `MC-03`).»
+
+- **[15:00 – 16:00 | Diap. 14: Conclusiones Finales (C3)]**
+  - «Para cerrar, tres conclusiones clave:
+    1. **Proceso completo y trazable:** recorrimos desde la entrevista en Mueblería Koki hasta un MVP funcional verificado, cerrando el 100% de la trazabilidad y los hallazgos SQA.
+    2. **Planificación defendible:** la integración de IFPUG (`84 UFP`), PERT/Monte Carlo (`P80 = 810 h` / `S/ 32,400`) y Riesgos ISO 16085 sin doble contabilización respalda la viabilidad técnica y económica.
+    3. **Solución real y escalable:** `koki-erp/` resuelve hoy los problemas operativos del taller con RBAC y CRUD completo, y su arquitectura en capas permite escalar a PostgreSQL y facturación SUNAT real en la siguiente fase.»
+  - «Muchas gracias por su atención. Quedamos atentos a sus preguntas.»
+
+---
+
+## 3. Banco de Preguntas del Jurado y Respuestas Técnicas (C4, C16, C18)
+
+1. **¿Cómo evitaron la doble contabilización entre el esfuerzo base y los riesgos?**  
+   *Respuesta:* Aplicamos la **Matriz de Conciliación** (Sec. 8.4 del informe): partimos del esfuerzo base P50 (`672 h`), sumamos aparte solo las mitigaciones proactivas de riesgos con $ER \ge 12$ (`+54 h`) que no estaban en la WBS, y añadimos la reserva probabilística Monte Carlo (`+84 h`) hasta llegar exactamente al compromiso P80 (`810 h`).
+2. **¿Por qué el informe menciona PostgreSQL/Supabase en el despliegue y el MVP corre con `localStorage`?**  
+   *Respuesta:* Fue una decisión deliberada del *Backlog Refinement #1* para mitigar el riesgo `RE-01` (señal inestable de internet en taller y en la demo). Como `store.ts` está desacoplado de `reglasNegocio.ts` y de la UI, migrar a PostgreSQL/Supabase en producción solo requiere cambiar la capa de persistencia sin tocar la lógica ni las pantallas.
+3. **¿Cuál fue el hallazgo SQA más importante que corrigieron?**  
+   *Respuesta:* `OBS-01` (el DFD Nivel 1 permitía crear orden de taller sin validar que la solicitud estuviera `COTIZADA`), `OBS-02` (eliminamos notificaciones WhatsApp no pedidas por ser *Gold Plating*) y `OBS-07` (reemplazamos un 20% arbitrario de contingencia por la Matriz de Conciliación P50/P80).
+4. **¿Por qué en ISO/IEC 29110 se calificaron con 90% y no 100%?**  
+   *Respuesta:* Porque auditamos evidencias reales del repositorio Git y no un escenario ideal: detectamos commits iniciales directos en `main` (`PM.3`) y la falta de tests unitarios automatizados (`SI.5`), definiendo las acciones correctivas `MC-01` a `MC-03`.
+5. **¿Qué garantiza que un usuario no autorizado no altere precios o stock en su solución?**  
+   *Respuesta:* La matriz declarativa de **Control de Acceso Basado en Roles (`src/domain/permisos.ts`)**, que restringe cada acción según el perfil (`Admin`, `Vendedor/Caja`, `Carpintero`, `Transportista`), muestra candados en la navegación y bloquea los botones en modo solo lectura.
