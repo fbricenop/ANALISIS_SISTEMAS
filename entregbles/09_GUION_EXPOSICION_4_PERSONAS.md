@@ -1,115 +1,127 @@
-# 09. GUION MEJORADO DE EXPOSICIÓN FINAL (4 PERSONAS — 16 MINUTOS)
+# 09. GUION DE EXPOSICIÓN FINAL (4 PERSONAS — 16 MINUTOS)
 ## Proyecto: Sistema Web de Gestión para Mueblería Koki (`KOKI-ERP/MES`)
-**Base documental oficial:** `entregbles/SALIDA_INFORME/INFORME_FINAL_UNIFICADO_KOKI.pdf` (48 páginas) + `EXPOSICION_FINAL_KOKI.pptx` (14 diapositivas) + MVP `koki-erp/`.
+**Alineado exactamente a:** `EXPOSICION_FINAL_KOKI_v2.pptx` (**13 diapositivas**, sin DFD, sin Sprints y sin lámina SCM/ISO 29110) + `INFORME_FINAL_UNIFICADO_KOKI.pdf` + MVP `koki-erp/`.
 
 ---
 
-## 1. Hilo Conductor y Distribución Equilibrada (4 Personas × 4 Minutos)
+## 1. Distribución Equilibrada (4 Personas × 4 Minutos)
 
-El guion recorre **todo el proceso de ingeniería de principio a fin** —desde el diagnóstico manual en Mueblería Koki hasta la solución web ejecutable—, poniendo foco explícito en **cada entregable verificable de la rúbrica (C1–C20)** y en **la solución construida (`koki-erp/`)**.
-
-| Expositor | Bloque del Proceso y Entregables que Sustenta | Tiempo | Diapositivas | Criterios Rúbrica |
-| :--- | :--- | :---: | :---: | :---: |
-| **Integrante 1** (PM / Líder) | **1. Origen y Gobierno:** Problema en Mueblería Koki, Acuerdos del Equipo, Ciclo de Vida Híbrido (**RUP + Scrum**), Elicitación (`ST`, `N`, `RU`, `RN`), SRS (**ISO 29148 / ISO 25010**) y Modelado (**DFD + UML 2.5.1**). | `00:00 – 04:00` (4 min) | Diap. 1–5 | C1, C5, C6, C14 |
-| **Integrante 2** (BA / Planificación) | **2. Planificación Cuantitativa y Riesgos:** Backlog INVEST, **BDD Gherkin**, **Backlog Refinement** (DoR/DoD), **WBS 100%**, **IFPUG (`84 UFP`)**, **PERT / Monte Carlo (`P50 = 672 h`, `P80 = 810 h` / `S/ 32,400`)** y **Riesgos ISO 16085 (`12 riesgos` + Matriz de Conciliación)**. | `04:00 – 08:00` (4 min) | Diap. 6–9 | C2, C7, C8, C9, C10, C11 |
-| **Integrante 3** (DEV-1 / Solución) | **3. La Solución Implementada y Demo en Vivo (`koki-erp/`):** Arquitectura del MVP (Astro + React + TS + `localStorage`) y recorrido en vivo resolviendo cada dolor del taller: **Cotizador → Caja 50% → Taller/Despiece → Despacho → Almacén CRUD/Retazos → RBAC real → Rastreo Cliente**. | `08:00 – 12:00` (4 min) | Diap. 10–11 + Navegador en vivo | C2, C5, C14, C19 |
-| **Integrante 4** (QA / Auditor) | **4. Calidad, Gobernanza y Cierre:** **RTM de 18 eslabones**, **Bitácora SQA (`OBS-01`..`08`)**, **Gobernanza SCM** (commits reales `LB-01`..`LB-04`), **Auditoría ISO/IEC 29110 (`90%`)** con autocrítica y plan de mejora (`MC-01`..`03`), y **Conclusiones**. | `12:00 – 16:00` (4 min) | Diap. 12–14 | C3, C12, C13, C18, C20 |
-
-> **Recomendación de oro (C15, C17, C20):** No leer las diapositivas. Cada expositor mira al jurado, usa las tablas/diagramas solo como apoyo visual y cierra dando un pase limpio al siguiente compañero.
+| Expositor | Bloque del Proceso y Entregables | Tiempo | Diapositivas | Términos Técnicos que Define en Vivo |
+| :--- | :--- | :---: | :---: | :--- |
+| **Integrante 1** (PM) | Problema, Acuerdos, Ciclo de Vida **RUP**, Elicitación (`ST`, `N`, `RU`, `RN`, `RF`, `RNF`) y Modelado **UML 2.5.1** | `00:00 – 04:00` (4 min) | Diap. 1–5 | *Elicitación, Stakeholder, SRS (ISO 29148), RN vs. RF vs. RNF (ISO 25010), RUP (LCO/LCA/IOC/PR), Composición fuerte, UML 2.5.1* |
+| **Integrante 2** (BA) | **INVEST**, **BDD Gherkin**, **Backlog Refinement** (`DoR/DoD`), **WBS 100%**, **IFPUG (`84 UFP`)**, **PERT / Monte Carlo (`P50/P80`)** y **Riesgos ISO 16085** | `04:00 – 08:00` (4 min) | Diap. 6–9 | *INVEST, Living Requirements (BDD), DoR/DoD, WBS 100%, UFP (EI/EO/EQ/ILF/EIF), PERT, Monte Carlo (P50/P80), ER = P×I, Scope Creep, Matriz de Conciliación* |
+| **Integrante 3** (DEV-1) | **La Solución (`koki-erp/`)**: Arquitectura en 3 capas, motor de reglas, **CRUD**, **RBAC** y **Demo en vivo** | `08:00 – 12:00` (4 min) | Diap. 10–11 + Navegador | *MVP, Arquitectura en Capas (Desacople), Persistencia local (`localStorage`), CRUD, RBAC (Control de Acceso Basado en Roles)* |
+| **Integrante 4** (QA) | **Trazabilidad RTM**, **Auditoría SQA** (`OBS-01..08`), **Quality Gate Sign-Off** y **Conclusiones** | `12:00 – 16:00` (4 min) | Diap. 12–13 | *RTM (Trazabilidad Bidireccional), SQA, Verificación vs. Validación (V&V), Gold Plating, Volatilidad de Requisitos, Quality Gate Sign-Off* |
 
 ---
 
-## 2. Guion Hablado Detallado por Integrante
+## 2. Guion Hablado Detallado (con Definición Natural de Términos Técnicos)
 
-### INTEGRANTE 1 — Diagnóstico, Ciclo de Vida, Requisitos y Modelado (`00:00 – 04:00`)
+### INTEGRANTE 1 — Diagnóstico, RUP, Requisitos y Modelado UML (`00:00 – 04:00`)
 
-- **[00:00 – 00:50 | Diap. 1–2: Problema Real y Acuerdos del Equipo (C1, C5)]**
-  - «Buenos días/tardes, señores miembros del jurado. Presentamos el proceso completo de ingeniería y la solución web para **Mueblería Koki**, empresa de muebles de melamina a medida en Tacna.»
-  - «¿De dónde partimos? En nuestras entrevistas y observación directa en tienda y taller (`E-01`) detectamos cuatro cuellos de botella críticos: apuntes en cuadernos de papel que se pierden, demoras e inconsistencias al cotizar, bosquejos ambiguos que generan errores de corte en carpintería y llamadas constantes de clientes preguntando por su mueble.»
-  - «Para abordarlo, nuestro equipo de 4 integrantes formalizó acuerdos de trabajo, convenciones técnicas y roles claros: gestión/SCM, análisis de negocio, desarrollo core y QA/auditoría.»
+- **[00:00 – 00:50 | Diap. 1–2: Problema, Alcance y Acuerdos del Equipo]**
+  - «Buenos días/tardes, señores miembros del jurado. Presentamos el proceso de análisis de sistemas y la solución web **KOKI-ERP/MES** para **Mueblería Koki** (Tacna).»
+  - «Partimos de la **elicitación** —es decir, el descubrimiento estructurado de necesidades reales mediante entrevistas y observación directa en campo (`E-01`)— donde detectamos cuatro dolores críticos: cuadernos de papel propensos a pérdidas, cotizaciones lentas por WhatsApp, bosquejos ambiguos en taller y llamadas constantes de clientes.»
+  - «Nuestro equipo de 4 personas definió acuerdos formales y delimitó claramente el **alcance del sistema**: qué entra en el MVP y qué queda fuera (GPS satelital, SUNAT en vivo, app nativa y CNC automático).»
 
-- **[00:50 – 01:55 | Diap. 3: Ciclo de Vida Híbrido RUP + Scrum (C6)]**
-  - «Definimos un **ciclo de vida híbrido RUP + Scrum** en 4 semanas (28 días, 4 Sprints de 1 semana). ¿Por qué esta combinación y no Cascada pura? Porque **RUP** nos da el gobierno formal de arquitectura, requisitos SRS, diagramas UML y líneas base a lo largo de sus 4 fases (*Inicio, Elaboración, Construcción y Transición*), mientras **Scrum** nos permite entregar incrementos inspeccionables cada semana y mitigar riesgos temprano.»
+- **[00:50 – 01:55 | Diap. 3: Ciclo de Vida del Proyecto — RUP]**
+  - «Adoptamos un **Ciclo de Vida Iterativo e Incremental basado en RUP (Rational Unified Process)** en cuatro fases formales: **Inicio** (hito *LCO*, Objetivos del Ciclo de Vida), **Elaboración** (hito *LCA*, Arquitectura del Ciclo de Vida), **Construcción** (hito *IOC*, Capacidad Operativa Inicial) y **Transición** (hito *PR*, Lanzamiento del Producto).»
+  - «¿Por qué RUP y no Cascada pura? Porque RUP permite estabilizar la arquitectura y las reglas de negocio antes de programar, mitigando riesgos de forma temprana en cada iteración.»
 
 - **[01:55 – 03:00 | Diap. 4: Elicitación, SRS ISO 29148 y Calidad ISO 25010]**
-  - «En la fase de análisis transformamos la realidad del negocio en entregables formales: identificamos **7 stakeholders (`ST-001` a `ST-007`)**, **7 necesidades crudas (`N-001` a `N-007`)**, **7 requisitos de usuario (`RU-01` a `RU-07`)** y **8 reglas de negocio independientes (`RN-01` a `RN-08`)** —como la obligatoriedad de imagen referencial, el semáforo dinámico de inventario y el flujo lineal de taller.»
-  - «Con ello especificamos **7 Requisitos Funcionales** bajo la sintaxis normativa **ISO/IEC/IEEE 29148** y **4 Requisitos No Funcionales** medibles bajo **ISO/IEC 25010:2023**, exigiendo tiempos de respuesta $\le 1.5\text{ s}$ ante 300 usuarios concurrentes y control de acceso por roles.»
+  - «Transformamos el lenguaje informal del negocio en una **SRS (Especificación de Requisitos de Software)** auditable. Primero identificamos a los **7 stakeholders** —toda persona o rol que interactúa o influye en el sistema (`ST-001` a `ST-007`)— y sus **7 necesidades crudas** (`N-001` a `N-007`).»
+  - «Aquí aplicamos una distinción fundamental de nuestra disciplina:
+    - Un **Requisito Funcional (`RF`)**, redactado bajo **ISO/IEC/IEEE 29148**, define *qué debe hacer el software* (`RF-01` a `RF-07`).
+    - Una **Regla de Negocio (`RN`)** es la *política organizacional* que restringe esa operación —por ejemplo, `RN-01` exige foto referencial obligatoria y `RN-04` define el semáforo dinámico de stock (`ROJO ≤ mínimo`, `AMARILLO ≤ 1.5×mínimo`).
+    - Un **Requisito No Funcional (`RNF`)**, cuantificado bajo **ISO/IEC 25010:2023**, mide *qué tan bien opera el sistema*: exigimos respuesta $\le 1.5\text{ s}$ ante 300 usuarios concurrentes (`RNF-01`), seguridad basada en roles (`RNF-02`) e interfaz responsive (`RNF-03`).»
 
-- **[03:00 – 04:00 | Diap. 5: Modelado Multiparadigma DFD + UML 2.5.1]**
-  - «Antes de escribir una sola línea de código, validamos el diseño desde dos perspectivas complementarias: el **modelado estructurado DFD** (Contexto `0.0`, Nivel `0` con 6 procesos y 5 almacenes, y Nivel `1` del proceso crítico de conversión a pedido cumpliendo la *Regla de Balanceo*) y el **modelado orientado a objetos OMG UML 2.5.1** (Diagramas de Clases, Despliegue, Paquetes, y Casos de Uso, Actividades y Secuencia para cada uno de los 7 RF, todos incluidos en las 48 páginas de nuestro informe).»
-  - *Pase:* «Con el diseño estabilizado, pasamos a la planificación cuantitativa, estimaciones y gestión de riesgos con [Nombre Integrante 2].»
-
----
-
-### INTEGRANTE 2 — Agile/BDD, WBS, IFPUG, PERT/Monte Carlo y Riesgos (`04:00 – 08:00`)
-
-- **[04:00 – 05:00 | Diap. 6: Agile INVEST, BDD Gherkin y Backlog Refinement (C11)]**
-  - «Para llevar los requisitos a construcción, formulamos un **Product Backlog de 7 Historias de Usuario (`HU-01` a `HU-07`)** evaluadas con criterios **INVEST** (34 Story Points) y especificaciones ejecutables en **BDD Gherkin** (*Given-When-Then* y *Scenario Outline* para bloquear conversiones inválidas).»
-  - «Además, evidenciamos **2 sesiones formales de Backlog Refinement** con puertas **DoR y DoD**: en el primer refinement separamos la integración real con SUNAT a v2 y adoptamos persistencia local para eliminar fallos de red en demo; en el segundo elevamos el **control de acceso RBAC real** y el **CRUD completo de inventario** a prioridad *Must*.»
-
-- **[05:00 – 06:00 | Diap. 7: Línea Base WBS 100% y Puntos de Función IFPUG (C7, C8)]**
-  - «Descompusimos el alcance al 100% en nuestra **EDT/WBS** en 7 módulos (`1.1` a `1.7`) con paquetes de trabajo verificables, responsables e hitos.»
-  - «Sobre ese alcance aplicamos **Puntos de Función IFPUG**: contabilizamos **6 Entradas Externas (`EI`)**, **2 Salidas Externas (`EO`)**, **2 Consultas (`EQ`)**, **5 Archivos Lógicos Internos (`ILF`)** y **1 Interfaz Externa (`EIF`)**, obteniendo un tamaño funcional total de **84 UFP**.»
-
-- **[06:00 – 07:00 | Diap. 8: Estimación PERT, Simulación Monte Carlo y Presupuesto (C9)]**
-  - «Aplicando una productividad de `8 horas-persona/UFP`, obtuvimos un esfuerzo base nominal **P50 de 672 horas-persona (`S/ 26,880`)**. Para incorporar incertidumbre, formulamos la estimación de tres puntos **PERT**: Optimista `571 h`, Más Probable `672 h` y Pesimista `907 h`, con media PERT de **`694.3 horas`**.»
-  - «Mediante simulación **Monte Carlo**, fijamos nuestro compromiso seguro al percentil **P80 en 810 horas-persona**, equivalente a un presupuesto defendible de **`S/ 32,400.00`** a tarifa de `S/ 40/hora`.»
-
-- **[07:00 – 08:00 | Diap. 9: Gestión de Riesgos ISO 16085 y Matriz de Conciliación (C10)]**
-  - «Bajo **ISO/IEC/IEEE 16085:2021**, registramos **12 riesgos** (4 técnicos, 4 de gestión y 4 externos) en una matriz `5×5`, declarando un umbral obligatorio de tratamiento para toda exposición **$ER \ge 12$** (como fallos en carga de imágenes móvil `RT-01`, *scope creep* por SUNAT `RG-03` e internet inestable en taller `RE-01`).»
-  - «Crucialmente, aplicamos la **Matriz de Conciliación para evitar doble contabilización**: `672 h` de esfuerzo base P50 + `54 h` de mitigaciones proactivas + `84 h` de reserva probabilística P80 = exactamente **`810 horas`**.»
-  - *Pase:* «Ahora [Nombre Integrante 3] presentará **la solución materializada en software** y la demostrará en vivo.»
+- **[03:00 – 04:00 | Diap. 5: Modelado Orientado a Objetos — OMG UML 2.5.1]**
+  - «Antes de codificar, modelamos el sistema con **OMG UML 2.5.1** en dos vistas:
+    - **Vista Estructural:** el *Diagrama de Clases de Dominio* (definiendo atributos privados, tipos `Decimal` para montos y **composiciones fuertes**, es decir, relaciones donde un `Pedido` no puede existir sin su `SolicitudCotizacion` ni una `OrdenProduccion` sin su `Pedido`), el *Diagrama de Despliegue* y el *Diagrama de Paquetes* en 3 capas.
+    - **Vista de Comportamiento:** *Diagramas de Casos de Uso (`UCD`)*, *Actividades* y *Secuencia* para cada `RF-01` a `RF-07`, detallando las interacciones síncronas entre interfaz, servicio y persistencia.»
+  - *Pase:* «Con la arquitectura modelada, [Nombre Integrante 2] presentará la planificación cuantitativa, estimaciones y gestión de riesgos.»
 
 ---
 
-### INTEGRANTE 3 — La Solución Implementada y Demo en Vivo (`08:00 – 12:00`)
+### INTEGRANTE 2 — INVEST/BDD, WBS, IFPUG, PERT/Monte Carlo y Riesgos (`04:00 – 08:00`)
 
-- **[08:00 – 08:45 | Diap. 10: Arquitectura de la Solución (`koki-erp/`)]**
-  - «Todo este proceso de análisis y planificación se materializa en nuestra solución: el MVP web **`koki-erp/`**, desarrollado con **Astro 7, React 19, Tailwind CSS v4 y TypeScript estricto**.»
-  - «Siguiendo nuestra arquitectura en 3 capas, separamos el **motor puro de reglas de negocio (`reglasNegocio.ts`)** y la **matriz RBAC (`permisos.ts`)** de la capa de persistencia (`store.ts`). Para la fase MVP usamos `localStorage` con datos semilla realistas —mitigando el riesgo de conectividad en taller y en esta exposición— y dejando la arquitectura lista para migrar a PostgreSQL sin tocar la lógica ni las vistas.»
+- **[04:00 – 05:00 | Diap. 6: Historias INVEST, BDD Gherkin y Backlog Refinement]**
+  - «Tradujimos los requisitos en **7 Historias de Usuario (`HU-01` a `HU-07`, 34 Story Points)** evaluadas bajo el criterio **INVEST** (*Independientes, Negociables, Valiosas, Estimables, Pequeñas y Probables*).»
+  - «Para eliminar ambigüedades, aplicamos **BDD (Desarrollo Orientado a Comportamiento)** con sintaxis **Gherkin** (*Given-When-Then*), convirtiendo requisitos estáticos en **Living Requirements** (requisitos vivos verificables), incluyendo un *Scenario Outline* que valida el rechazo de solicitudes no cotizadas.»
+  - «Además, ejecutamos **2 sesiones de Backlog Refinement** gobernadas por dos puertas de calidad: **DoR (Definition of Ready)** —que garantiza que ninguna historia entre a desarrollo sin criterios claros— y **DoD (Definition of Done)** —que exige build limpio y validación QA. En el Refinement #1 desacoplamos la persistencia con `localStorage` para mitigar fallos de red; en el #2 elevamos el **RBAC real** y el **CRUD completo** a prioridad *Must*.»
+
+- **[05:00 – 06:00 | Diap. 7: WBS 100% y Puntos de Función IFPUG]**
+  - «Construimos la **WBS o EDT (Estructura de Desglose del Trabajo)** bajo la **Regla del 100%**, asegurando que el árbol de 7 módulos (`1.1` a `1.7`) incluya todo el trabajo necesario y nada fuera de alcance.»
+  - «Para medir el tamaño funcional de forma objetiva e independiente del lenguaje de programación, aplicamos **Puntos de Función IFPUG**, clasificando cada transacción en:
+    - **EI (Entradas Externas):** procesos que ingresan y modifican datos (6 transacciones = `25 UFP`).
+    - **EO (Salidas Externas):** reportes o cálculos derivados (2 transacciones = `12 UFP`).
+    - **EQ (Consultas Externas):** búsquedas sin cálculo derivado complejo (2 transacciones = `7 UFP`).
+    - **ILF (Archivos Lógicos Internos):** datos mantenidos dentro del sistema (5 archivos = `35 UFP`).
+    - **EIF (Archivo de Interfaz Externa):** servicio de almacenamiento externo (`5 UFP`).
+    En total obtuvimos **84 UFP (Puntos de Función Sin Ajustar)**.»
+
+- **[06:00 – 07:00 | Diap. 8: Estimación PERT, Simulación Monte Carlo y Presupuesto]**
+  - «Con una productividad de `8 horas-persona/UFP`, obtuvimos un esfuerzo base nominal **P50 de 672 horas (`S/ 26,880`)**. Para modelar la incertidumbre usamos **PERT (estimación de tres puntos)** bajo distribución Beta: Optimista `O = 571 h`, Más Probable `M = 672 h` y Pesimista `P = 907 h`, dando una media esperada $T_E = \frac{O + 4M + P}{6} = \mathbf{694.3\text{ h}}$.»
+  - «Mediante **Simulación Monte Carlo**, calculamos el **percentil P80** —el esfuerzo que nos da un 80% de probabilidad estadística de cumplir sin sobrecostos—, fijando el compromiso en **810 horas-persona (`S/ 32,400.00`)**.»
+
+- **[07:00 – 08:00 | Diap. 9: Gestión de Riesgos ISO 16085 y Matriz de Conciliación]**
+  - «Bajo **ISO/IEC/IEEE 16085:2021**, identificamos **12 riesgos** (técnicos, de gestión y externos) en una matriz `5×5`, calculando su **Exposición al Riesgo ($ER = Probabilidad \times Impacto$)**. Fijamos un umbral obligatorio **$ER \ge 12$** para acciones de **mitigación** (preventivas, como compresión de imágenes `RT-01` o control de *Scope Creep* —crecimiento descontrolado del alcance— en `RG-03`) y planes de **contingencia** (reactivos ante un *trigger* o disparador).»
+  - «Finalmente, aplicamos la **Matriz de Conciliación** para evitar la **doble contabilización**: `672 h` base P50 + `54 h` de mitigaciones proactivas + `84 h` de reserva probabilística = exactamente **`810 horas`**.»
+  - *Pase:* «Ahora [Nombre Integrante 3] demostrará cómo todo este análisis se materializó en nuestra solución web funcional.»
+
+---
+
+### INTEGRANTE 3 — La Solución (`koki-erp/`) y Demo en Vivo (`08:00 – 12:00`)
+
+- **[08:00 – 08:45 | Diap. 10: Arquitectura de la Solución MVP]**
+  - «Nuestra solución es el **MVP (Producto Mínimo Viable)** **`koki-erp/`**, construido con **Astro 7, React 19, Tailwind CSS v4 y TypeScript estricto**.»
+  - «Aplicamos una **arquitectura en 3 capas desacopladas**: el *Dominio puro* (`reglasNegocio.ts` y `permisos.ts`), la *Capa de Datos* (`store.ts`) y la *Capa de Presentación* (7 vistas responsive). Gracias a este **desacople**, hoy operamos con **`localStorage`** y datos semilla para garantizar resiliencia total en taller y en esta demo, pudiendo migrar a PostgreSQL en v2 cambiando un solo archivo.»
+  - «Cada dolor detectado tiene su módulo: Dashboard KPIs y Caja eliminan los cuadernos; el Cotizador elimina precios inconsistentes; Taller y Despacho eliminan bosquejos ambiguos; Almacén con **CRUD completo** (*Crear, Leer, Actualizar y Eliminar*) y **Rastreo Público** eliminan quiebres de stock y llamadas.»
 
 - **[08:45 – 12:00 | Diap. 11 + Demo en Vivo en `http://localhost:4321`]**
-  *(Antes de exponer, pulsar el botón `Demo` en la barra superior para partir con datos limpios.)*
-  1. **Dashboard KPIs (`/`):** «Al ingresar, el dueño ve en tiempo real ingresos cobrados, cuentas por cobrar, pedidos en proceso y alertas de stock crítico —eliminando el cuaderno físico.»
-  2. **Cotizador Paramétrico (`/cotizador`):** «El vendedor ingresa dimensiones, planchas, `% merma`, herrajes, mano de obra y `% margen`; el sistema calcula en tiempo real el precio de venta y el anticipo mínimo del 50%.» *(Guardar 1 cotización rápida).*
-  3. **Ventas y Caja (`/caja`):** «Aquí demostramos la regla de negocio en vivo: si intento cobrar un anticipo menor al 50% (`S/ 100`), **el sistema lo bloquea** indicando la regla de negocio. Al ingresar el 50% y un DNI válido, emite el comprobante mock, descuenta planchas del almacén y genera automáticamente el pedido, la Orden de Trabajo y el código público de rastreo.»
-  4. **Taller y Despiece (`/taller`) + Despacho (`/despacho`):** «El carpintero avanza el pedido en el tablero de estados y gestiona la **Ficha Técnica de Despiece** editable e imprimible. Al llegar a **Despacho**, si el transportista intenta marcar *Entregado* con saldo pendiente, el sistema lo bloquea hasta liquidar el saldo contra entrega.»
-  5. **Almacén CRUD + Retazos (`/inventario`) + RBAC + Rastreo (`/rastreo`):** «En Almacén contamos con **CRUD completo** (crear, editar, eliminar, buscar y filtrar insumos), alertas de stock crítico y clasificación automática de retazos (`> 0.50×0.50m`). Si cambio el perfil superior de `Admin` a `Transportista`, ven cómo aparecen los **candados de seguridad RBAC** y los botones se bloquean en modo solo lectura. Finalmente, en **`/rastreo`**, el cliente consulta `KOKI-2026` y ve su avance sin exponer montos internos.»
-  - *Pase:* «Con la solución validada en vivo, [Nombre Integrante 4] cerrará con nuestra trazabilidad SQA, gobernanza SCM, auditoría ISO 29110 y conclusiones.»
+  *(Pulsar `Demo` en la barra superior antes de empezar.)*
+  1. **`/` y `/cotizador`:** Mostrar los 4 KPIs gerenciales y calcular un mueble a medida en tiempo real (planchas, `% merma`, herrajes, mano de obra y `% margen` → anticipo mínimo 50%). Guardar 1 cotización.
+  2. **`/caja` (Prueba negativa en vivo):** Intentar cobrar un anticipo menor al 50% (`S/ 100`) → **el sistema bloquea la transacción** haciendo cumplir la regla de negocio. Corregir al 50%, ingresar DNI válido y generar Pedido + Orden de Trabajo + código de rastreo.
+  3. **`/taller` y `/despacho`:** Avanzar el pedido en el tablero de estados, mostrar la **Ficha Técnica de Despiece** editable e imprimible, y en `/despacho` probar el bloqueo de entrega cuando existe saldo pendiente → cobrar contra entrega → confirmar entrega.
+  4. **`/inventario` (CRUD + Retazos):** Mostrar alertas de stock mínimo, crear/editar/filtrar un insumo y registrar un retazo (`0.80 × 0.60 m` → `RETAZO_REAPROVECHABLE`).
+  5. **Seguridad RBAC + `/rastreo`:** «Para demostrar **RBAC (Control de Acceso Basado en Roles)** —donde los permisos se asignan al rol del usuario y no individualmente— cambio el perfil de `Admin` a `Transportista`: aparecen los candados en la navegación y el inventario pasa a modo solo lectura. Cierro en **`/rastreo`** consultando `KOKI-2026` como cliente, viendo el avance sin exponer datos financieros.»
+  - *Pase:* «Con la solución validada en vivo, [Nombre Integrante 4] cerrará con nuestra trazabilidad RTM, auditoría SQA y conclusiones.»
 
 ---
 
-### INTEGRANTE 4 — SQA, Gobernanza SCM, Auditoría ISO 29110 y Conclusiones (`12:00 – 16:00`)
+### INTEGRANTE 4 — Trazabilidad RTM, Auditoría SQA y Conclusiones (`12:00 – 16:00`)
 
-- **[12:00 – 13:00 | Diap. 12: Trazabilidad RTM 18 Eslabones y Bitácora SQA]**
-  - «Para garantizar que nada de lo analizado se perdió al llegar al software, construimos la **Matriz Maestra de Trazabilidad de 18 eslabones**, conectando cada necesidad cruda (`N-001`..`007`) hasta el código, caso de prueba y acta de aceptación con **100% de cobertura**.»
-  - «Durante nuestra inspección estática SQA levantamos **8 hallazgos reales (`OBS-01` a `OBS-08`)** —como eliminar *Gold Plating* de WhatsApp no solicitado, corregir tipos de datos `String` a `Decimal` y eliminar el doble conteo en riesgos—, cerrando los 8 al 100% para obtener el dictamen **Quality Gate Sign-Off Aprobado**.»
+- **[12:00 – 14:00 | Diap. 12: Trazabilidad RTM y Bitácora SQA (Quality Gate)]**
+  - «Para asegurar calidad durante todo el proceso aplicamos **SQA (Aseguramiento de la Calidad del Software)** y distinguimos entre **Verificación** (*¿construimos el sistema correctamente según los modelos y estándares?*) y **Validación** (*¿construimos el sistema correcto que resuelve el problema real de Mueblería Koki?*).»
+  - «Construimos la **RTM (Matriz de Trazabilidad de Requisitos)** con **100% de cobertura**, garantizando que cada necesidad de Mueblería Koki esté enlazada hasta el código, el caso de prueba y la aceptación —sin requisitos huérfanos.»
+  - «En nuestra inspección estática levantamos **8 hallazgos SQA reales (`OBS-01` a `OBS-08`)** y cerramos los 8 al 100%: por ejemplo, eliminamos notificaciones WhatsApp no pedidas por ser **Gold Plating** (*agregar funcionalidades fuera del alcance que consumen esfuerzo sin valor aprobado*), corregimos tipos de datos `String` a `Decimal(10,2)`, cuantificamos `RNF-01` ($\le 1.5\text{ s}$) y reemplazamos un 20% arbitrario de contingencia por la Matriz de Conciliación P50/P80.»
+  - «Con **0 defectos críticos abiertos** y una **volatilidad de requisitos** de apenas `3.2%` (por debajo del umbral saludable del 10%), emitimos el dictamen **Quality Gate Sign-Off: APROBADO** —la compuerta formal que autoriza el cierre técnico.»
 
-- **[13:00 – 14:00 | Diap. 13: Gobernanza de Configuración SCM (C12)]**
-  - «Todo el proyecto está controlado en GitHub (`fbricenop/ANALISIS_SISTEMAS`) con `.gitignore` para aislar `node_modules` y repositorios de referencia. Establecimos política de ramas (`feat/*`, `fix/*`, `docs/*`), *Conventional Commits*, SemVer y **4 Líneas Base trazables a commits reales**: `LB-01` Requisitos (`efe0736`), `LB-02` Diagramas UML (`2cae5a9`), `LB-03` MVP con RBAC y CRUD (`4ca9cd4`) y `LB-04` Informe Final Consolidado (`7c9fd4b`).»
-
-- **[14:00 – 15:00 | Diap. 13: Auditoría ISO/IEC 29110 y Pensamiento Crítico (C13, C18)]**
-  - «Auditamos nuestro proceso de 4 personas frente al **Perfil Básico ISO/IEC 29110**, obteniendo **87.5% en Gestión de Proyectos (`PM`: 7/8)** y **91.7% en Implementación (`SI`: 11/12)**, para un **90.0% global**.»
-  - «Con autocrítica basada en evidencia real del repositorio, reconocemos dos brechas concretas: en `PM.3`, algunos commits tempranos se hicieron directo a `main` con mensajes informales; y en `SI.5`, aún debemos automatizar las pruebas unitarias para garantizar $\ge 70\%$ de cobertura. Ambas están cubiertas en nuestro plan de mejora continua (`MC-01` a `MC-03`).»
-
-- **[15:00 – 16:00 | Diap. 14: Conclusiones Finales (C3)]**
-  - «Para cerrar, tres conclusiones clave:
-    1. **Proceso completo y trazable:** recorrimos desde la entrevista en Mueblería Koki hasta un MVP funcional verificado, cerrando el 100% de la trazabilidad y los hallazgos SQA.
-    2. **Planificación defendible:** la integración de IFPUG (`84 UFP`), PERT/Monte Carlo (`P80 = 810 h` / `S/ 32,400`) y Riesgos ISO 16085 sin doble contabilización respalda la viabilidad técnica y económica.
-    3. **Solución real y escalable:** `koki-erp/` resuelve hoy los problemas operativos del taller con RBAC y CRUD completo, y su arquitectura en capas permite escalar a PostgreSQL y facturación SUNAT real en la siguiente fase.»
+- **[14:00 – 16:00 | Diap. 13: Conclusiones y Cierre]**
+  - «En conclusión:
+    1. **Proceso riguroso y trazable:** recorrimos desde la elicitación en Mueblería Koki hasta un MVP ejecutable con 100% de trazabilidad RTM y 8/8 hallazgos SQA cerrados.
+    2. **Planificación cuantitativa defendible:** la integración de IFPUG (`84 UFP`), PERT/Monte Carlo (`P80 = 810 h` / `S/ 32,400`) y Riesgos ISO 16085 sin doble contabilización sustenta la viabilidad del proyecto.
+    3. **Solución funcional y escalable:** `koki-erp/` resuelve hoy los problemas operativos con reglas de negocio estrictas, RBAC real y CRUD completo, con una arquitectura en 3 capas lista para escalar a PostgreSQL y facturación SUNAT en la siguiente fase.»
   - «Muchas gracias por su atención. Quedamos atentos a sus preguntas.»
 
 ---
 
-## 3. Banco de Preguntas del Jurado y Respuestas Técnicas (C4, C16, C18)
+## 3. Glosario Técnico Rápido de Análisis de Sistemas (Repaso para Preguntas del Jurado)
 
-1. **¿Cómo evitaron la doble contabilización entre el esfuerzo base y los riesgos?**  
-   *Respuesta:* Aplicamos la **Matriz de Conciliación** (Sec. 8.4 del informe): partimos del esfuerzo base P50 (`672 h`), sumamos aparte solo las mitigaciones proactivas de riesgos con $ER \ge 12$ (`+54 h`) que no estaban en la WBS, y añadimos la reserva probabilística Monte Carlo (`+84 h`) hasta llegar exactamente al compromiso P80 (`810 h`).
-2. **¿Por qué el informe menciona PostgreSQL/Supabase en el despliegue y el MVP corre con `localStorage`?**  
-   *Respuesta:* Fue una decisión deliberada del *Backlog Refinement #1* para mitigar el riesgo `RE-01` (señal inestable de internet en taller y en la demo). Como `store.ts` está desacoplado de `reglasNegocio.ts` y de la UI, migrar a PostgreSQL/Supabase en producción solo requiere cambiar la capa de persistencia sin tocar la lógica ni las pantallas.
-3. **¿Cuál fue el hallazgo SQA más importante que corrigieron?**  
-   *Respuesta:* `OBS-01` (el DFD Nivel 1 permitía crear orden de taller sin validar que la solicitud estuviera `COTIZADA`), `OBS-02` (eliminamos notificaciones WhatsApp no pedidas por ser *Gold Plating*) y `OBS-07` (reemplazamos un 20% arbitrario de contingencia por la Matriz de Conciliación P50/P80).
-4. **¿Por qué en ISO/IEC 29110 se calificaron con 90% y no 100%?**  
-   *Respuesta:* Porque auditamos evidencias reales del repositorio Git y no un escenario ideal: detectamos commits iniciales directos en `main` (`PM.3`) y la falta de tests unitarios automatizados (`SI.5`), definiendo las acciones correctivas `MC-01` a `MC-03`.
-5. **¿Qué garantiza que un usuario no autorizado no altere precios o stock en su solución?**  
-   *Respuesta:* La matriz declarativa de **Control de Acceso Basado en Roles (`src/domain/permisos.ts`)**, que restringe cada acción según el perfil (`Admin`, `Vendedor/Caja`, `Carpintero`, `Transportista`), muestra candados en la navegación y bloquea los botones en modo solo lectura.
+| Término Especial | Definición Breve y Clara para Responder al Jurado |
+| :--- | :--- |
+| **Elicitación** | Proceso sistemático de descubrir y recopilar necesidades reales de los *stakeholders* (entrevistas, observación, talleres), antes de redactar requisitos formales. |
+| **SRS (ISO/IEC/IEEE 29148)** | *Software Requirements Specification*: contrato técnico formal que especifica requisitos sin ambigüedad (*"El sistema deberá..."*). |
+| **RF vs. RN vs. RNF** | **RF** = qué hace el sistema; **RN** = política del negocio que restringe la acción; **RNF (ISO 25010)** = atributo de calidad medible (rendimiento, seguridad, usabilidad). |
+| **RUP (LCO, LCA, IOC, PR)** | Proceso iterativo en 4 fases cerradas por hitos: *LCO* (objetivos), *LCA* (arquitectura estable), *IOC* (capacidad operativa inicial) y *PR* (lanzamiento). |
+| **Composición fuerte (UML)** | Relación todo-parte donde la parte no existe sin el todo (si no hay `Pedido`, no existe su `OrdenProduccion`). |
+| **INVEST & BDD Gherkin** | **INVEST** evalúa calidad de Historias de Usuario; **BDD Gherkin** (*Given-When-Then*) las vuelve criterios ejecutables (*Living Requirements*). |
+| **DoR / DoD** | *Definition of Ready* (requisitos mínimos para iniciar una historia) y *Definition of Done* (criterios obligatorios para considerarla terminada). |
+| **WBS / EDT (Regla 100%)** | Desglose jerárquico que cubre el 100% del alcance del proyecto en paquetes verificables, evitando omisiones y trabajo innecesario. |
+| **IFPUG / UFP** | Método estándar para medir tamaño funcional del software contando datos (`ILF`, `EIF`) y transacciones (`EI`, `EO`, `EQ`) sin depender del lenguaje. |
+| **PERT & Monte Carlo (P50/P80)** | **PERT** pondera escenarios Optimista/Probable/Pesimista; **Monte Carlo** simula miles de escenarios para hallar el percentil de confianza (`P80` = 80% de certeza). |
+| **Scope Creep & Gold Plating** | **Scope Creep:** crecimiento no controlado del alcance por pedidos externos; **Gold Plating:** añadir funciones no solicitadas por iniciativa del equipo (ej. `OBS-02`). |
+| **Matriz de Conciliación** | Herramienta que separa esfuerzo base (`P50`), mitigaciones proactivas y reserva probabilística (`P80`) para evitar **doble contabilización** en el presupuesto. |
+| **RBAC** | *Role-Based Access Control*: control de acceso donde los permisos se asignan a roles (`Admin`, `Caja`, `Carpintero`, `Transportista`) y no usuario por usuario. |
+| **RTM & V&V** | **RTM:** matriz que demuestra trazabilidad de extremo a extremo; **Verificación** = cumplir especificaciones técnicas; **Validación** = satisfacer la necesidad real del cliente. |
+| **Quality Gate Sign-Off** | Compuerta formal de cierre SQA que aprueba la entrega solo cuando los defectos críticos están en `0` y la volatilidad de requisitos está controlada (`< 10%`). |
