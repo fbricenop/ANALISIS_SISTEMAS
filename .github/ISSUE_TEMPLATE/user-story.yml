@@ -1,0 +1,50 @@
+name: Historia de Usuario (INVEST + BDD)
+description: Registrar una Historia de Usuario trazable a un RF y evaluada con INVEST y Gherkin
+title: "[HU-XXX] "
+labels: ["user-story", "backlog"]
+body:
+  - type: input
+    id: rf
+    attributes:
+      label: Requisito Funcional / Regla de Negocio asociada
+      placeholder: "Ej. RF-01 / RN-01"
+    validations:
+      required: true
+  - type: textarea
+    id: enunciado
+    attributes:
+      label: Enunciado de Historia de Usuario (Formato INVEST)
+      description: "Como [Rol], quiero [Capacidad], para [Beneficio de negocio]."
+      placeholder: "Como vendedor de tienda, quiero registrar una solicitud con imagen obligatoria, para..."
+    validations:
+      required: true
+  - type: input
+    id: sp
+    attributes:
+      label: Estimación (Story Points - Fibonacci)
+      placeholder: "3 / 5 / 8"
+    validations:
+      required: true
+  - type: checkboxes
+    id: invest
+    attributes:
+      label: Verificación de Criterios INVEST (DoR)
+      options:
+        - label: "I - Independiente"
+        - label: "N - Negociable"
+        - label: "V - Valiosa para el negocio"
+        - label: "E - Estimable"
+        - label: "S - Small (cabe en 1 Sprint semanal)"
+        - label: "T - Testable (criterios BDD definidos)"
+  - type: textarea
+    id: bdd
+    attributes:
+      label: Criterios de Aceptación BDD (Gherkin Given-When-Then)
+      render: gherkin
+      placeholder: |
+        Scenario: Caso principal
+          Given ...
+          When ...
+          Then ...
+    validations:
+      required: true

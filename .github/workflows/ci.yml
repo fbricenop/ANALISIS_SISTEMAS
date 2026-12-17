@@ -1,0 +1,33 @@
+name: CI — Build y Verificación MVP Koki
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build-mvp:
+    name: Build Astro + TypeScript (koki-erp)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: koki-erp
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: koki-erp/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar MVP (astro build)
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: npm run build

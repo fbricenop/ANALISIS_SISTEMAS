@@ -1,0 +1,35 @@
+name: Tarea Técnica (TK)
+description: Descomponer una Historia de Usuario en una tarea técnica (Frontend, Backend, BD o QA)
+title: "[TK-XXX] "
+labels: ["task"]
+body:
+  - type: input
+    id: hu_padre
+    attributes:
+      label: Historia de Usuario Padre
+      placeholder: "Ej. HU-001 (#1)"
+    validations:
+      required: true
+  - type: dropdown
+    id: capa
+    attributes:
+      label: Capa Técnica
+      options:
+        - "TK-Frontend (Astro / React / Tailwind)"
+        - "TK-Backend / Dominio (TypeScript / Reglas RN)"
+        - "TK-DB / Persistencia (localStorage / PostgreSQL)"
+        - "TK-QA / Testing BDD"
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Descripción técnica y archivos a modificar
+      placeholder: "Detalle concreto de la implementación..."
+    validations:
+      required: true
+  - type: input
+    id: horas
+    attributes:
+      label: Esfuerzo estimado (horas)
+      placeholder: "Ej. 4 h"

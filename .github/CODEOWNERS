@@ -1,0 +1,20 @@
+# Gobernanza de Roles y Revisión de Código (4 Integrantes — Mueblería Koki)
+# Reemplazar @usuario-N por los handles reales de GitHub de los 4 colaboradores
+
+# 1. Líder de Proyecto (PM) & Gestor SCM
+/.github/                  @fbricenop
+/README.md                 @fbricenop
+
+# 2. Analista de Negocio & Product Owner (BA / PO)
+/docs/requirements/        @fbricenop
+/docs/user-stories/        @fbricenop
+/docs/product-backlog/     @fbricenop
+
+# 3. Arquitecto UML & Desarrollador Core (DEV-1)
+/koki-erp/src/domain/      @fbricenop
+/src/                      @fbricenop
+
+# 4. Desarrollador Frontend & Líder QA (DEV-2 / QA)
+/docs/testing/             @fbricenop
+/docs/quality/             @fbricenop
+/tests/                    @fbricenop
